@@ -1,0 +1,39 @@
+.mission-section {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .mission-section .card {
+    background-color: var(--color-white);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+    flex: 1 1 300px;
+    transition: transform 0.2s ease;
+  }
+  
+  .mission-section .card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .mission-section .card h2 {
+    font-size: 1.3rem;
+    color: var(--color-slate);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  
+  .mission-section .card p {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 1rem;
+  }
+  
+  .metric {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-aqua);
+  }
+  

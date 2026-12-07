@@ -1,0 +1,73 @@
+<!-- templates/zonas.html -->
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_css %}
+<!-- Mapbox CSS -->
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css" rel="stylesheet">
+<!-- Estilos personalizados -->
+<link rel="stylesheet" href="{% static 'css/pages/dron/dron.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/dron/ia_section.css' %}">
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+{% endblock %}
+
+{% block content %}
+<!-- Contenedor principal que ocupa toda la altura de la ventana -->
+<div class="layout-container">
+  
+  <!-- Panel Izquierdo: Mapa y Cámaras -->
+  <div class="left-panel">    
+    <!-- Contenedor del Mapa -->
+    {% include 'dron/partials/map_container.html' %}    
+    <!-- Sección de Cámaras -->
+    {% include 'dron/partials/camera_section.html' %}
+  </div>
+
+
+  <div class="right-panel-wrapper">
+    <!-- Navegación tipo Tabs -->
+    <div class="tab-switcher">
+      <button class="tab-btn active" data-tab="panel-principal">Estadística</button>
+      <button class="tab-btn" data-tab="panel-ia">IA</button>
+    </div>
+
+    <!-- Paneles -->
+    <div id="panel-principal" class="right-panel">
+      {% include 'dron/panels/panel_principal.html' %}
+    </div>
+
+    <div id="panel-ia" class="right-panel hidden">
+    {% include 'dron/panels/panel_ia.html' %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block page_js %}
+<!-- Mapbox JS -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.4.2/dist/panzoom.min.js"></script>
+
+<script>
+  const MAPBOX_TOKEN = "{{ mapbox_token }}";
+</script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<!-- Español opcional -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+
+<!-- Para cálculo de áreas -->
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+
+<!-- Script personalizado -->
+<script src="{% static 'js/pages/dron/dron.js' %}"></script>
+<script src="{% static 'js/pages/dron/panel_changes.js' %}"></script>
+<script src="{% static 'js/pages/dron/panel_ia.js' %}"></script>
+
+{% endblock %}

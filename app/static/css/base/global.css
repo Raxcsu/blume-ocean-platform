@@ -1,0 +1,92 @@
+/* -------------------------------------------------------------------
+   VARIABLES GLOBALES: colores y fuente principal
+-------------------------------------------------------------------- */
+:root {
+  --color-primary: #4275ff;         /* Azul principal */
+  --color-navy: #000080;            /* Azul marino profundo */
+  --color-aqua: #57b6ae;            /* Verde agua */
+  --color-slate: #1c2b38;           /* Gris azulado oscuro */
+  --color-light: #f9f9f9;           /* Fondo general claro */
+  --color-white: #ffffff;
+  --color-text-dark: #1c2b38;       /* Texto base oscuro */
+  --color-text-muted: #888;         /* Texto secundario */
+  --color-border: #e0e0e0;
+
+  --font-main: 'Gelion', sans-serif;
+}
+
+
+/* -------------------------------------------------------------------
+   FUENTES LOCALES (descargadas y almacenadas en /static/fonts/)
+-------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Gelion';
+  src: url('../../fonts/Gelion_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gelion';
+  src: url('../../fonts/Gelion_SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gelion';
+  src: url('../../fonts/Gelion_Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* -------------------------------------------------------------------
+   RESET GENERAL
+-------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------
+   ESTILOS BASE
+-------------------------------------------------------------------- */
+html, body {
+  font-family: var(--font-main);
+  background-color: var(--color-light);
+  color: var(--color-text-dark);
+  font-size: 15px;
+  line-height: 1;
+  height: 100%;
+}
+
+/* -------------------------------------------------------------------
+   IMÁGENES
+   - Siempre escalan bien
+-------------------------------------------------------------------- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* -------------------------------------------------------------------
+   ENLACES
+   - Color heredado y sin subrayado por defecto
+-------------------------------------------------------------------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+h1 {
+  font-family: 'Gelion';
+  font-weight: 700; /* Bold */
+}
+
+.subtitle {
+  font-family: 'Gelion';
+  font-weight: 600; /* Semibold */
+}

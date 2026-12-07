@@ -1,0 +1,25 @@
+{% load static %}
+
+<!-- Header de empresa con logo y nombre -->
+<div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-[#f8fafc]">
+  {% if request.user.company.logo %}
+    <div class="w-10 h-10 rounded-full overflow-hidden border border-gray-200 shadow-sm bg-white">
+      <img src="{{ request.user.company.logo.url }}"
+          alt="Logo de empresa"
+          class="w-full h-full object-contain"/>
+    </div>
+  {% else %}
+    <div class="w-10 h-10 rounded-full overflow-hidden border border-gray-200 shadow-sm bg-white">
+      <img src="{% static 'images/markers/Office.png' %}"
+          alt="Logo genérico"
+          class="w-full h-full object-contain"/>
+    </div>
+  {% endif %}
+  
+  <div class="flex flex-col overflow-hidden">
+    <span class="text-sm font-semibold text-[#1c2b38] leading-tight truncate max-w-[10rem]">
+      {{ request.user.company.name }}
+    </span>
+    <span class="text-xs text-gray-400">Mi Empresa</span>
+  </div>
+</div>

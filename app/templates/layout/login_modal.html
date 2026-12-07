@@ -1,0 +1,112 @@
+<!-- Modal de autenticación: login y registro -->
+<div id="auth-modal" class="auth-modal hidden">
+    <div class="auth-card">
+    <!-- Logo y título -->
+    <div class="auth-header">
+        <img src="/static/images/logo/Blume-logotipo-07.png" alt="Logo Blume" class="blume-logo" />
+        <h2 id="auth-title" class="auth-title">Iniciar sesión</h2>
+    </div>
+  
+      <!-- Formulario de login -->
+    <div id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-username" class="form-label">Usuario</label>
+          <input type="text" id="login-username" class="input" placeholder="Ingresa tu usuario" />
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Contraseña</label>
+          <input type="password" id="login-password" class="input" placeholder="••••••••" />
+        </div>
+        <p id="login-error" class="error-text hidden">Credenciales inválidas</p>
+        <button id="login-submit" class="auth-button large-button">
+          <span class="btn-text">Iniciar sesión</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+        <p class="auth-switch">¿No tienes cuenta?
+          <button type="button" class="switch-link" onclick="toggleAuthMode('register')">Regístrate</button>
+        </p>
+    </div>
+  
+      <!-- Formulario de registro -->
+        <div id="register-form" class="auth-form hidden">
+
+            <!-- Usuario -->
+            <div class="form-group with-tooltip">
+            <div class="form-label-row">
+                <label for="register-username" class="form-label">Nombre de usuario</label>
+                <div class="tooltip-container">
+                <span class="info-tooltip">?</span>
+                <div class="custom-tooltip">Identificador único para acceder. No es el nombre completo.</div>
+                </div>
+            </div>
+            <input type="text" id="register-username" class="input" placeholder="Nombre de usuario" />
+            </div>
+        
+            <!-- Nombre completo -->
+            <div class="form-group with-tooltip">
+            <div class="form-label-row">
+                <label for="register-name" class="form-label">Nombre completo</label>
+                <div class="tooltip-container">
+                <span class="info-tooltip">?</span>
+                <div class="custom-tooltip">Este nombre será visible en la interfaz.</div>
+                </div>
+            </div>
+            <input type="text" id="register-name" class="input" placeholder="Nombre completo" />
+            </div>
+        
+            <!-- Contraseña -->
+            <div class="form-group with-tooltip">
+            <div class="form-label-row">
+                <label for="register-password" class="form-label">Contraseña</label>
+                <div class="tooltip-container">
+                <span class="info-tooltip">?</span>
+                <div class="custom-tooltip">Debe tener al menos 8 caracteres.</div>
+                </div>
+            </div>
+            <input type="password" id="register-password" class="input" placeholder="Contraseña" />
+            </div>
+        
+            <!-- Rol -->
+            <div class="form-group">
+            <div class="form-label-row">
+                <label for="register-role" class="form-label">Rol</label>
+            </div>
+            <select id="register-role" class="input">
+                <option value="">Selecciona un rol</option>
+                <option value="admin">Administrador</option>
+                <option value="analyst">Analista</option>
+                <option value="captain">Capitán</option>
+            </select>
+            </div>
+        
+            <!-- Empresa -->
+            <div class="form-group with-tooltip">
+            <div class="form-label-row">
+                <label for="register-company" class="form-label">Empresa</label>
+                <div class="tooltip-container">
+                <span class="info-tooltip">?</span>
+                <div class="custom-tooltip">Empresa a la que estará asociado el usuario.</div>
+                </div>
+            </div>
+            <select id="register-company" class="input">
+                <!-- Se llena dinámicamente -->
+            </select>
+            </div>
+        
+            <!-- Error + botón -->
+            <p id="register-error" class="error-text hidden">Error al registrar. Revisa los campos.</p>
+            <button id="register-submit" class="auth-button">
+                <span class="btn-text">Crear cuenta</span>
+                <span class="btn-spinner hidden"></span>
+            </button>
+            <p class="auth-switch">¿Ya tienes cuenta?
+            <button type="button" class="switch-link" onclick="toggleAuthMode('login')">Inicia sesión</button>
+            </p>
+        </div>
+  
+  
+  
+      <!-- Botón cerrar -->
+      <button class="auth-close" onclick="document.getElementById('auth-modal').classList.add('hidden')">&times;</button>
+    </div>
+  </div>

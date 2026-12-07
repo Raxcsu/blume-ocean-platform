@@ -1,0 +1,92 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block page_css %}
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/pages/history/history.css' %}">
+<style>
+/* Estilos para inputs de modales */
+.border-gray-300 {
+  border: 1px solid #d1d5db;
+}
+.rounded-md {
+  border-radius: 0.375rem;
+}
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+input[type="text"], input[type="number"], input[type="email"], select, textarea {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="blume-wrapper min-h-screen bg-gray-50">
+
+  <!-- MAPA -->
+  <div id="blume-map" class="flex-1"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="w-[480px] bg-white border-l border-gray-200 flex flex-col shadow-xl">
+
+    <!-- Header de empresa -->
+    {% include "history/utils/company_header.html" %}
+
+    <!-- Selector de empresa -->
+    {% include "history/utils/company_selector.html" %}
+
+    <!-- Tabs de navegación -->
+    {% include "history/utils/tabs_navigation.html" %}
+
+    <!-- Contenido de tabs -->
+    {% include "history/utils/points_content.html" %}
+    {% include "history/utils/vessels_content.html" %}
+    {% include "history/utils/sst_content.html" %}
+
+    <!-- Acciones -->
+    {% include "history/utils/actions_panel.html" %}
+
+  </aside>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+window.MAPBOX_TOKEN = "{{ MAPBOX_TOKEN }}";
+window.CSRF_TOKEN = "{{ csrf_token }}";
+
+// Inicializar namespace antes de cargar módulos
+window.BlumeHistory = {
+  modules: {},
+  initialized: false
+};
+console.log('🔧 Namespace BlumeHistory inicializado');
+</script>
+
+<!-- Cargar módulos en orden correcto -->
+<script src="{% static 'js/pages/history/utils/utils.js' %}"></script>
+<script src="{% static 'js/pages/history/utils/mapConfig.js' %}"></script>
+<script src="{% static 'js/pages/history/utils/blumeGrid.js' %}"></script>
+<script src="{% static 'js/pages/history/utils/business.js' %}"></script>
+<script src="{% static 'js/pages/history/utils/fileUpload.js' %}"></script>
+
+<!-- Módulos SST -->
+<script src="{% static 'js/pages/history/modules/sst-heatmap.js' %}"></script>
+<script src="{% static 'js/pages/history/modules/zone-selector.js' %}"></script>
+
+<!-- SOLO archivo principal coordinador (SIN debug) -->
+<script src="{% static 'js/pages/history/utils/main.js' %}"></script>
+{% endblock %}
+
+

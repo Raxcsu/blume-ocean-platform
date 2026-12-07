@@ -1,0 +1,481 @@
+<!-- Contenido tab SST -->
+<div id="sst-content" data-content="sst" class="tab-content hidden flex-1 flex flex-col overflow-hidden">
+  <div class="p-5 space-y-4 overflow-y-auto max-h-full">
+    
+    <!-- Header del tab SST -->
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-semibold text-gray-900 flex items-center space-x-2">
+        <i data-lucide="thermometer" class="w-5 h-5 text-blue-500"></i>
+        <span>Temperatura Superficial del Mar</span>
+      </h3>
+    </div>
+
+    <!-- SECCIÓN 1: FILTROS DE TIEMPO -->
+    <div class="bg-gray-50 p-4 rounded-lg space-y-3">
+      <h4 class="font-medium text-gray-700 text-sm flex items-center space-x-2">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        <span>Filtros de Tiempo</span>
+      </h4>
+      
+      <div class="grid grid-cols-3 gap-3">
+        <!-- Selector de año -->
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Año</label>
+          <select id="sst-year-selector" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:ring-blue-500 focus:border-blue-500" disabled>
+            <option value="">Cargando...</option>
+          </select>
+          <div id="sst-year-loading" class="hidden mt-1 text-xs text-blue-600 flex items-center space-x-1">
+            <div class="animate-spin rounded-full h-2.5 w-2.5 border border-blue-600 border-t-transparent"></div>
+            <span>Cargando años...</span>
+          </div>
+        </div>
+        
+        <!-- Selector de mes -->
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Mes</label>
+          <select id="sst-month-selector" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:ring-blue-500 focus:border-blue-500">
+            <option value="">Todos</option>
+            <option value="1">Enero</option>
+            <option value="2">Febrero</option>
+            <option value="3">Marzo</option>
+            <option value="4">Abril</option>
+            <option value="5">Mayo</option>
+            <option value="6">Junio</option>
+            <option value="7">Julio</option>
+            <option value="8">Agosto</option>
+            <option value="9">Septiembre</option>
+            <option value="10">Octubre</option>
+            <option value="11">Noviembre</option>
+            <option value="12">Diciembre</option>
+          </select>
+        </div>
+        
+        <!-- Botón de cargar -->
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Acción</label>
+          <button id="sst-load-btn" class="w-full bg-blue-600 text-white px-3 py-1.5 rounded text-xs font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1" disabled>
+            <div class="animate-spin rounded-full h-3 w-3 border border-white border-t-transparent"></div>
+            <span>Preparando</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: ANÁLISIS DE ZONA -->
+    <div class="bg-white border border-gray-200 p-4 rounded-lg space-y-3">
+      <h4 class="font-medium text-gray-700 text-sm flex items-center space-x-2">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>
+        <span>Análisis por Zona</span>
+      </h4>
+      
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Controles de zona -->
+        <div class="space-y-2">
+          <button id="sst-select-zone-btn" class="w-full bg-green-600 text-white px-3 py-2 rounded text-xs font-medium hover:bg-green-700 transition-colors flex items-center justify-center space-x-1">
+            <i data-lucide="square-dashed" class="w-3 h-3"></i>
+            <span>Seleccionar Zona</span>
+          </button>
+          <button id="sst-clear-zone-btn" class="w-full bg-gray-500 text-white px-3 py-2 rounded text-xs font-medium hover:bg-gray-600 transition-colors flex items-center justify-center space-x-1">
+            <i data-lucide="square-x" class="w-3 h-3"></i>
+            <span>Limpiar Zona</span>
+          </button>
+        </div>
+        
+        <!-- Estadísticas de zona -->
+        <div id="sst-zone-stats" class="hidden bg-gray-50 border p-3 rounded">
+          <div class="text-xs text-gray-700 font-medium mb-2">Zona Seleccionada</div>
+          <div class="grid grid-cols-2 gap-1 text-xs">
+            <div class="text-center p-1 bg-blue-50 rounded">
+              <div class="text-blue-600 font-medium">Min</div>
+              <div id="zone-min" class="font-bold text-blue-700">--</div>
+            </div>
+            <div class="text-center p-1 bg-red-50 rounded">
+              <div class="text-red-600 font-medium">Max</div>
+              <div id="zone-max" class="font-bold text-red-700">--</div>
+            </div>
+            <div class="text-center p-1 bg-yellow-50 rounded">
+              <div class="text-yellow-600 font-medium">Prom</div>
+              <div id="zone-avg" class="font-bold text-yellow-700">--</div>
+            </div>
+            <div class="text-center p-1 bg-green-50 rounded">
+              <div class="text-green-600 font-medium">Pts</div>
+              <div id="zone-count" class="font-bold text-green-700">--</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Placeholder cuando no hay zona seleccionada -->
+        <div id="sst-zone-placeholder" class="bg-gray-50 border-2 border-dashed border-gray-300 p-3 rounded flex items-center justify-center">
+          <div class="text-center text-gray-500">
+            <i data-lucide="map" class="w-6 h-6 mx-auto mb-1"></i>
+            <div class="text-xs">Selecciona una zona<br>para ver estadísticas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: CONTROLES GENERALES -->
+    <div class="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+      <button id="sst-clear-btn" class="bg-red-500 text-white px-4 py-2 rounded text-sm font-medium hover:bg-red-600 transition-colors flex items-center space-x-2">
+        <i data-lucide="trash-2" class="w-4 h-4"></i>
+        <span>Limpiar Todo</span>
+      </button>
+      
+      <div class="text-xs text-gray-500">
+        <span id="sst-data-info">Selecciona año y presiona Cargar</span>
+      </div>
+    </div>
+
+    <!-- Estadísticas SST -->
+    <div id="sst-stats" class="hidden bg-blue-50 p-4 rounded-lg">
+      <h4 class="font-medium text-blue-800 text-sm mb-2">Estadísticas de Temperatura</h4>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div class="text-center p-2 bg-white rounded border">
+          <div class="text-xs text-gray-500">Mínima</div>
+          <div id="sst-min" class="font-bold text-blue-600">--</div>
+        </div>
+        <div class="text-center p-2 bg-white rounded border">
+          <div class="text-xs text-gray-500">Máxima</div>
+          <div id="sst-max" class="font-bold text-red-600">--</div>
+        </div>
+        <div class="text-center p-2 bg-white rounded border">
+          <div class="text-xs text-gray-500">Promedio</div>
+          <div id="sst-avg" class="font-bold text-green-600">--</div>
+        </div>
+        <div class="text-center p-2 bg-white rounded border">
+          <div class="text-xs text-gray-500">Puntos</div>
+          <div id="sst-count" class="font-bold text-gray-600">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leyenda del mapa de calor -->
+    <div id="sst-legend" class="hidden bg-white border rounded-lg p-3 shadow-sm">
+      <div class="text-gray-800 text-xs font-medium mb-2">Escala de Temperatura (°C)</div>
+      <div class="h-4 rounded-md mb-2" style="background: linear-gradient(to right, #0066ff, #00ccff, #00ff66, #ffcc00, #ff3300)"></div>
+      <div class="flex justify-between text-xs text-gray-600">
+        <span id="legend-min">Muy Frío</span>
+        <span>Templado</span>
+        <span id="legend-max">Muy Cálido</span>
+      </div>
+      <div class="mt-2 text-xs text-gray-500">
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-1">
+            <div class="w-2 h-2 rounded-full bg-blue-600"></div>
+            <span>Frío</span>
+          </div>
+          <div class="flex items-center space-x-1">
+            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+            <span>Templado</span>
+          </div>
+          <div class="flex items-center space-x-1">
+            <div class="w-2 h-2 rounded-full bg-red-500"></div>
+            <span>Cálido</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado de carga -->
+    <div id="sst-loading" class="hidden text-center py-8">
+      <div class="animate-spin w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full mx-auto mb-2"></div>
+      <p class="text-sm text-gray-600">Cargando datos de temperatura...</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div id="sst-error" class="hidden bg-red-50 border border-red-200 rounded-lg p-3">
+      <div class="flex items-center space-x-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-red-500"></i>
+        <span class="text-sm text-red-700" id="sst-error-message">Error al cargar datos</span>
+      </div>
+    </div>
+
+    <!-- Información -->
+    <div class="bg-gray-100 p-3 rounded-lg">
+      <div class="flex items-start space-x-2">
+        <i data-lucide="info" class="w-4 h-4 text-blue-500 mt-0.5"></i>
+        <div class="text-xs text-gray-600">
+          <p class="font-medium mb-1">Datos de Temperatura Superficial del Mar (SST)</p>
+          <p class="mb-2">Selecciona un año y mes para visualizar el mapa de calor de temperaturas oceánicas en la zona peruana.</p>
+          <div class="text-xs bg-blue-50 p-2 rounded border-l-2 border-blue-300">
+            <p class="font-medium text-blue-800 mb-1">🔍 Cómo usar el mapa:</p>
+            <ul class="space-y-1 text-blue-700">
+              <li>• <strong>Vista lejana:</strong> Muestra el patrón general de temperatura</li>
+              <li>• <strong>Vista cercana:</strong> Puntos individuales con colores precisos</li>
+              <li>• <strong>Temperaturas extremas:</strong> Tienen efecto de brillo para destacar</li>
+              <li>• <strong>Click en punto:</strong> Ver temperatura exacta y categoría</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal para Selección de Zona -->
+<div id="zone-selection-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-xl m-4 w-full max-w-4xl max-h-[90vh] overflow-hidden">
+    <!-- Header -->
+    <div class="flex justify-between items-center p-4 border-b">
+      <h3 class="text-lg font-semibold text-gray-900 flex items-center space-x-2">
+        <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+        <span>Seleccionar Zona de Análisis</span>
+      </h3>
+      <button id="close-zone-modal" class="text-gray-400 hover:text-gray-600 transition-colors">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="flex border-b">
+      <button id="map-selection-tab" class="flex-1 px-4 py-2 text-sm font-medium bg-blue-100 text-blue-700 border-blue-300">
+        <div class="flex items-center justify-center space-x-2">
+          <i data-lucide="map" class="w-4 h-4"></i>
+          <span>Selección en Mapa</span>
+        </div>
+      </button>
+      <button id="manual-coordinates-tab" class="flex-1 px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
+        <div class="flex items-center justify-center space-x-2">
+          <i data-lucide="edit-3" class="w-4 h-4"></i>
+          <span>Coordenadas Manuales</span>
+        </div>
+      </button>
+    </div>
+    
+    <!-- Contenido del Modal -->
+    <div class="p-4">
+      <!-- Tab de selección en mapa -->
+      <div id="map-selection-content" class="space-y-4">
+        <div class="text-sm text-gray-600 bg-blue-50 p-3 rounded border-l-4 border-blue-400">
+          <div class="flex items-center space-x-2 mb-1">
+            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
+            <span class="font-medium text-blue-800">Dibuje un rectángulo en el mapa</span>
+          </div>
+          <p class="text-xs">Haga clic y arrastre para seleccionar el área de interés. Las coordenadas se actualizarán automáticamente.</p>
+        </div>
+        
+        <!-- Contenedor del mapa -->
+        <div class="relative">
+          <div id="zone-map-container" class="w-full h-96 border rounded-lg overflow-hidden"></div>
+          
+          <!-- Indicador de carga del mapa -->
+          <div id="zone-map-loading" class="absolute inset-0 bg-gray-100 flex items-center justify-center rounded-lg">
+            <div class="text-center">
+              <div class="animate-spin w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full mx-auto mb-2"></div>
+              <p class="text-sm text-gray-600">Cargando mapa...</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Coordenadas resultantes -->
+        <div class="grid grid-cols-4 gap-2 text-xs">
+          <div>
+            <label class="block text-gray-500 mb-1">Lat Norte</label>
+            <input type="number" id="zone-lat-north" class="w-full px-2 py-1 border rounded text-xs" step="0.001" readonly>
+          </div>
+          <div>
+            <label class="block text-gray-500 mb-1">Lng Oeste</label>
+            <input type="number" id="zone-lng-west" class="w-full px-2 py-1 border rounded text-xs" step="0.001" readonly>
+          </div>
+          <div>
+            <label class="block text-gray-500 mb-1">Lat Sur</label>
+            <input type="number" id="zone-lat-south" class="w-full px-2 py-1 border rounded text-xs" step="0.001" readonly>
+          </div>
+          <div>
+            <label class="block text-gray-500 mb-1">Lng Este</label>
+            <input type="number" id="zone-lng-east" class="w-full px-2 py-1 border rounded text-xs" step="0.001" readonly>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tab de coordenadas manuales -->
+      <div id="manual-coordinates-content" class="hidden space-y-4">
+        <div class="text-sm text-gray-600 bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+          <div class="flex items-center space-x-2 mb-1">
+            <i data-lucide="edit-3" class="w-4 h-4 text-yellow-600"></i>
+            <span class="font-medium text-yellow-800">Ingrese coordenadas manualmente</span>
+          </div>
+          <p class="text-xs">Defina el área especificando las coordenadas de las esquinas del rectángulo.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <h4 class="font-medium text-gray-700 text-sm">Esquina Noroeste</h4>
+            <div class="space-y-2">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Latitud Norte</label>
+                <input type="number" class="w-full px-3 py-2 border rounded text-sm" placeholder="-8.0" step="0.001" min="-18.5" max="-0.1">
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Longitud Oeste</label>
+                <input type="number" class="w-full px-3 py-2 border rounded text-sm" placeholder="-85.0" step="0.001" min="-85" max="-68">
+              </div>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <h4 class="font-medium text-gray-700 text-sm">Esquina Sureste</h4>
+            <div class="space-y-2">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Latitud Sur</label>
+                <input type="number" class="w-full px-3 py-2 border rounded text-sm" placeholder="-15.0" step="0.001" min="-18.5" max="-0.1">
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Longitud Este</label>
+                <input type="number" class="w-full px-3 py-2 border rounded text-sm" placeholder="-70.0" step="0.001" min="-85" max="-68">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Zona preconfigurada -->
+      <div class="bg-gray-50 p-3 rounded border">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">Costa Peruana</span>
+          <button id="load-peru-zone" class="text-xs text-blue-600 hover:text-blue-800 underline">
+            Cargar coordenadas
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="flex justify-end space-x-3 p-4 border-t bg-gray-50">
+      <button id="cancel-zone-selection" class="px-4 py-2 border text-gray-700 rounded text-sm font-medium hover:bg-gray-50">
+        Cancelar
+      </button>
+      <button id="apply-zone-selection" class="px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Aplicar</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CSS para hover popup y controles de zona -->
+<style>
+.sst-hover-popup {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+  opacity: 1;
+  transition: none;
+  min-width: 60px;
+  text-align: center;
+}
+
+.sst-hover-popup .mapboxgl-popup-content {
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 60px;
+}
+
+.sst-hover-popup .mapboxgl-popup-tip {
+  border-top-color: rgba(0, 0, 0, 0.9);
+  border-width: 8px;
+}
+
+/* Estilos para controles de zona profesionales */
+#drawing-mode-controls {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#drawing-mode-controls button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  font-weight: 500;
+}
+
+#drawing-mode-controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+#drawing-mode-controls button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+#drawing-status {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(219, 234, 254, 0.9));
+  padding: 6px 10px;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+#mode-instructions {
+  padding: 4px 0;
+  line-height: 1.4;
+}
+
+/* Animaciones para feedback visual */
+.drawing-active #drawing-mode-controls {
+  animation: drawing-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes drawing-pulse {
+  0%, 100% { 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+  50% { 
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* Mejoras para el mapa de zona */
+.zone-map-container {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.zone-map-container.drawing {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* Animaciones suaves para el mapa */
+.zone-map-container {
+  transition: opacity 0.3s ease;
+}
+
+.zone-map-container.loading {
+  opacity: 0.7;
+}
+
+/* Estilos para indicadores de drawing */
+.drawing-active {
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(59, 130, 246, 0.3); }
+  50% { border-color: rgba(59, 130, 246, 0.8); }
+}
+</style>

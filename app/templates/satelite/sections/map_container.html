@@ -1,0 +1,268 @@
+<!-- Variable/Layer Tabs -->
+<div class="variable-tabs-container">
+  <div id="layer-tabs" class="layer-tabs"></div>
+</div>
+
+<!-- Mapa principal -->
+<div class="satelite-map" id="satelite-map"></div>
+
+<!-- Controles superpuestos sobre el mapa -->
+<div class="satelite-map-controls">
+
+  <!-- Filtros con Tabs -->
+  <div class="satelite-map-filters">
+    <!-- Tab Navigation con botón integrado -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-tab="filtros">
+        <i class="fas fa-filter"></i>
+        Filtros
+      </button>
+      <button class="filter-tab" data-tab="metadata">
+        <i class="fas fa-info-circle"></i>
+        Información
+      </button>
+      <button class="filter-collapse-btn" id="filter-collapse-btn" data-tooltip="Ocultar/Mostrar filtros">
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <!-- Filtros Tab Content -->
+    <div id="filtros-content" class="filter-tab-content active">
+      <div class="filters-section filters-two-columns">
+        <!-- Columna 1: Regiones -->
+        <div class="filter-column">
+          <div class="region-filters">
+            <h4 class="region-filters-title">Regiones Costeras</h4>
+            <div class="region-grid region-grid-compact">
+              <!-- Región Norte -->
+              <div class="region-item" data-region="tumbes">Tumbes</div>
+              <div class="region-item" data-region="piura">Piura</div>
+              <div class="region-item" data-region="lambayeque">Lambayeque</div>
+              <div class="region-item" data-region="la-libertad">La Libertad</div>
+              <div class="region-item" data-region="ancash">Áncash</div>
+              
+              <!-- Región Centro -->
+              <div class="region-item" data-region="lima">Lima</div>
+              <div class="region-item" data-region="callao">Callao</div>
+              <div class="region-item" data-region="ica">Ica</div>
+              
+              <!-- Región Sur -->
+              <div class="region-item" data-region="arequipa">Arequipa</div>
+              <div class="region-item" data-region="moquegua">Moquegua</div>
+              <div class="region-item" data-region="tacna">Tacna</div>
+              
+              <!-- Zonas Especiales -->
+              <div class="region-item" data-region="norte">Todo Norte</div>
+              <div class="region-item" data-region="centro">Todo Centro</div>
+              <div class="region-item" data-region="sur">Todo Sur</div>
+              <div class="region-item" data-region="toda-costa">Costa Completa</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: Período -->
+        <div class="filter-column">
+          <div class="date-filters">
+            <h4 class="date-filters-title">Período de Datos</h4>
+            <div class="date-controls">
+              <div class="icon-pill" title="Calendario">
+                <i class="fas fa-calendar"></i>
+              </div>
+              <input type="date" id="fecha-inicio-input" class="fecha-inicio-input" />
+              <input type="date" id="fecha-fin-input" class="fecha-fin-input" />
+            </div>
+            <div class="quick-range">
+              <button class="preset-btn" data-preset="7d">7d</button>
+              <button class="preset-btn" data-preset="30d">30d</button>
+              <button class="preset-btn" data-preset="90d">3m</button>
+              <button class="preset-btn" data-preset="1y">1a</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metadata Tab Content -->
+    <div id="metadata-content" class="filter-tab-content">
+      <div class="metadata-section metadata-two-columns">
+        
+        <!-- Columna 1: Metadata del Raster -->
+        <div class="metadata-column">
+          <div class="raster-metadata-card">
+            <div class="card-header">
+              <h4 class="card-title">
+                <i class="fas fa-layer-group"></i>
+                Información de la Capa
+              </h4>
+              <!-- Estado de carga en el header -->
+              <div class="metadata-status-header">
+                <div class="status-indicator-dot active" id="layer-status"></div>
+                <span class="status-text" id="layer-status-text">Capa cargada</span>
+              </div>
+            </div>
+            <div class="metadata-content">
+              <!-- Variable activa -->
+              <div class="metadata-item">
+                <span class="metadata-label">Variable Activa</span>
+                <span class="metadata-value" id="active-variable">Temperatura Superficial</span>
+              </div>
+              
+              <!-- Período de datos -->
+              <div class="metadata-item">
+                <span class="metadata-label">Período</span>
+                <span class="metadata-value" id="data-period">2024-01-01 a 2024-01-07</span>
+              </div>
+              
+              <!-- Fuente de datos -->
+              <div class="metadata-item">
+                <span class="metadata-label">Fuente</span>
+                <span class="metadata-value" id="data-source">MODIS Aqua/Terra</span>
+              </div>
+              
+              <!-- Resolución espacial -->
+              <div class="metadata-item">
+                <span class="metadata-label">Resolución</span>
+                <span class="metadata-value" id="spatial-resolution">4 km</span>
+              </div>
+              
+              <!-- Unidades -->
+              <div class="metadata-item">
+                <span class="metadata-label">Unidades</span>
+                <span class="metadata-value" id="data-units">°C</span>
+              </div>
+              
+              <!-- Rango de valores -->
+              <div class="metadata-item">
+                <span class="metadata-label">Rango</span>
+                <span class="metadata-value" id="data-range">15.2°C - 28.7°C</span>
+              </div>
+              
+              <!-- Campos adicionales dinámicos -->
+              <div class="metadata-item" id="update-frequency-container" style="display: none;">
+                <span class="metadata-label">Frecuencia</span>
+                <span class="metadata-value" id="update-frequency">Diario</span>
+              </div>
+              
+              <div class="metadata-item" id="coverage-container" style="display: none;">
+                <span class="metadata-label">Cobertura</span>
+                <span class="metadata-value" id="data-coverage">Global</span>
+              </div>
+              
+              <div class="metadata-item" id="type-container" style="display: none;">
+                <span class="metadata-label">Tipo</span>
+                <span class="metadata-value" id="data-type">Raster</span>
+              </div>
+              
+              <!-- Descripción expandible -->
+              <div class="metadata-description" id="metadata-description-container" style="display: none;">
+                <div class="metadata-description-header">
+                  <span class="metadata-label">Descripción</span>
+                  <button id="description-toggle" class="description-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div id="metadata-description-content" class="metadata-description-content collapsed">
+                  <p id="data-description">Descripción de la variable seleccionada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: Información del Punto -->
+        <div class="metadata-column">
+          <div class="point-info-card">
+            <div class="card-header">
+              <h4 class="card-title">
+                <i class="fas fa-map-marker-alt"></i>
+                Información del Punto
+              </h4>
+            </div>
+            
+            <!-- Estado: Sin punto seleccionado -->
+            <div class="point-placeholder" id="point-placeholder">
+              <div class="placeholder-icon">
+                <i class="fas fa-mouse-pointer"></i>
+              </div>
+              <p>Haz clic en el mapa para ver información del punto</p>
+            </div>
+
+            <!-- Estado: Punto seleccionado -->
+            <div class="point-details" id="point-details" style="display: none;">
+              <!-- Coordenadas -->
+              <div class="coordinates-section">
+                <div class="coordinates-grid">
+                  <div class="coord-item">
+                    <span class="coord-label">Latitud</span>
+                    <span class="coord-value" id="point-lat">-</span>
+                  </div>
+                  <div class="coord-item">
+                    <span class="coord-label">Longitud</span>
+                    <span class="coord-value" id="point-lon">-</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Datos del punto -->
+              <div class="point-data-section">
+                <h5 class="section-title">Datos del Punto</h5>
+                
+                <!-- Loading state -->
+                <div class="point-loading" id="point-loading">
+                  <div class="loading-spinner"></div>
+                  <span>Cargando datos del punto...</span>
+                </div>
+                
+                <!-- Data loaded state -->
+                <div class="point-data-list" id="point-data-list" style="display: none;">
+                  <!-- Se llenará dinámicamente con JavaScript -->
+                </div>
+
+                <!-- Error state -->
+                <div class="point-error" id="point-error" style="display: none;">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  <span>Error al cargar datos del punto</span>
+                </div>
+              </div>
+
+              <!-- Información adicional -->
+              <div class="additional-info">
+                <div class="info-item">
+                  <span class="info-label">Región</span>
+                  <span class="info-value" id="point-region">-</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Distancia a Costa</span>
+                  <span class="info-value" id="point-distance">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div class="satelite-map-buttons">
+    <div class="action-group">
+      <button id="btn-aplicar-filtros" class="action-btn primary" data-tooltip="Aplicar filtros">
+        <i class="fas fa-filter"></i> 
+      </button>
+      <button id="btn-restablecer" class="action-btn outline" data-tooltip="Reiniciar filtros">
+        <i class="fas fa-sync-alt"></i> 
+      </button>
+    </div>
+
+    <div class="action-group">
+      <button id="btn-refrescar" class="action-btn primary" data-tooltip="Actualizar capas">
+        <i class="fas fa-sync"></i> Refrescar
+      </button>
+      <button id="btn-exportar" class="action-btn outline" data-tooltip="Descargar imagen">
+        <i class="fas fa-download"></i>
+      </button>
+    </div>
+  </div>
+
+</div>

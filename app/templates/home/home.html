@@ -1,0 +1,173 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/home/home.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/home/header.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/home/mission.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/home/tech_tags.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/home/data_cards.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="home-container">
+  <div class="home-wrapper">
+    <div class="hero-blume-section">
+    <div class="home-left">
+      <section class="hero-section">
+        <h1>Bienvenido a Blume</h1>
+        <p class="subheading">Tecnología marina | Deeptech | Sostenibilidad</p>
+      </section>
+
+      <section class="tags-section">
+        <ul>
+          <li>Robótica marina</li>
+          <li>Inteligencia artificial</li>
+          <li>Cámaras multiespectrales</li>
+          <li>Análisis acústico</li>
+          <li>Pesca sostenible</li>
+          <li>Modelos</li>
+          <li>Zonas de pesca</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="home-right">
+      
+    </div>
+  </div>
+</div>
+<section class="carousel-swiper-container">
+  <div class="carousel-background"></div> <!-- ← nueva capa de fondo -->
+  <div class="swiper carousel-swiper">
+    <div class="swiper-wrapper">
+      {% for card in cards %}
+        <div class="swiper-slide">
+          <img src="{% static card.img %}" alt="{{ card.title }}">
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.desc }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block page_js %}
+  <script src="{% static 'js/home.js' %}"></script>
+  <script type="module">
+    // Importa el path del icono de Blume
+    const ICON_POPUP = "{% static 'images/logo/Blume-logotipo-07.png' %}";
+    const AVATAR_SRC = "{% static 'images/especies/ballena.png' %}";
+    const IMG_BG = "{% static 'images/fondos/fondo_img.jpeg' %}";
+    const ICON_BOT = "{% static 'images/bot/robotica1.png' %}";
+    const ICON_USER = "{% static 'images/bot/usuario1.png' %}";
+  
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "0e942d59-f4b8-4942-ab2e-86a77ba0d88a",
+        apiHost: "https://flowise-1-ucyf.onrender.com",
+        chatflowConfig: {
+            /* Chatflow Config */
+        },
+        observersConfig: {
+            /* Observers Config */
+        },
+        theme: {
+            button: {
+                backgroundColor: '#f9f9f9',
+                right: 17,
+                bottom: 17,
+                size: 45,
+                dragAndDrop: true,
+                iconColor: 'black',
+                customIconSrc: ICON_POPUP,
+                autoWindowOpen: {
+                    autoOpen: false,
+                    openDelay: 2,
+                    autoOpenOnMobile: false
+                }
+            },
+            tooltip: {
+                showTooltip: true,
+                tooltipMessage: '¿Dudas?',
+                tooltipBackgroundColor: '#1c2b38',
+                tooltipTextColor: 'white',
+                tooltipFontSize: 16
+            },
+            disclaimer: {
+                title: 'Disclaimer',
+                message: "By using this chatbot, you agree to the <a target=\"_blank\" href=\"https://flowiseai.com/terms\">Terms & Condition</a>",
+                textColor: 'black',
+                buttonColor: '#3b82f6',
+                buttonText: 'Start Chatting',
+                buttonTextColor: 'white',
+                blurredBackgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backgroundColor: 'white'
+            },
+            customCSS: ``,
+            chatWindow: {
+                showTitle: true,
+                showAgentMessages: true,
+                title: 'marIA',
+                titleAvatarSrc: AVATAR_SRC,
+                welcomeMessage: 'Hola! ¿Necesitas información sobre Blume?',
+                errorMessage: 'This is a custom error message',
+                backgroundColor: '#ffffff',
+                borderColor: '#e5e7eb',
+                backgroundImage: IMG_BG,
+                height: 600,
+                width: 500,
+                fontSize: 16,
+                starterPrompts: [
+                    "¿Quién eres?",
+                    "¿Qué es Blume?"
+                ],
+                starterPromptFontSize: 15,
+                clearChatOnReload: false,
+                sourceDocsTitle: 'Recursos:',
+                renderHTML: true,
+                botMessage: {
+                    backgroundColor: '#1c2b38',
+                    textColor: '#f9f9f9',
+                    showAvatar: true,
+                    avatarSrc: ICON_BOT
+                },
+                userMessage: {
+                    backgroundColor: '#252424',
+                    textColor: '#ffffff',
+                    showAvatar: true,
+                    avatarSrc: ICON_USER
+                },
+                textInput: {
+                    placeholder: 'Escribe una pregunta',
+                    backgroundColor: '#ffffff',
+                    textColor: '#303235',
+                    sendButtonColor: '#3B81F6',
+                    maxChars: 150,
+                    maxCharsWarningMessage: 'You exceeded the characters limit. Please input less than 150 characters.',
+                    autoFocus: true,
+                    sendMessageSound: true,
+                    sendSoundLocation: 'send_message.mp3',
+                    receiveMessageSound: true,
+                    receiveSoundLocation: 'receive_message.mp3'
+                },
+                feedback: {
+                    color: '#303235'
+                },
+                dateTimeToggle: {
+                    date: true,
+                    time: true
+                },
+                footer: {
+                    textColor: '#303235',
+                    text: 'Powered by',
+                    company: 'Blume',
+                    companyLink: '.'
+                }
+            }
+        }
+    })
+  </script>
+{% endblock %}

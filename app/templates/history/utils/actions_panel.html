@@ -1,0 +1,31 @@
+<!-- Acciones: Importar y Exportar -->
+<div class="px-5 pt-4 pb-6 border-t border-gray-100 mt-auto">
+  <div class="flex items-center gap-2">
+    
+    <!-- Dropzone Importar -->
+    <label for="file-upload"
+           class="flex-1 flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed rounded-md cursor-pointer
+                  transition bg-[#f0fdfa] border-[#015958] text-[#015958] hover:bg-[#d8f8f6] hover:shadow-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M4 12l4-4m0 0l4 4m-4-4v12" />
+      </svg>
+      <span class="text-sm font-medium">Importar Excel</span>
+      <input id="file-upload" type="file" accept=".xlsx" class="hidden"/>
+    </label>
+    <div id="upload-loader" class="hidden absolute inset-0 bg-white bg-opacity-70 flex items-center justify-center z-50">
+      <div class="text-center space-y-2">
+        <div class="w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm text-[#1c2b38] font-gelion">Importando archivo…</p>
+      </div>
+    </div>
+    <!-- Exportar icono -->
+    <button id="export-data-btn"
+            class="p-3 rounded-md bg-[#57b6ae] text-white hover:bg-[#1c2b38] hover:shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#4fd1c5]">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 17l-5-5h3V4h4v8h3l-5 5z"/>
+        <path d="M5 20h14v2H5z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="upload-feedback" class="text-sm text-red-600 px-5 py-3 hidden"></div>
+</div>

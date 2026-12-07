@@ -1,0 +1,69 @@
+  .user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1c2b38;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top:100%;
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%) translateY(8px);
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 0.5rem 0;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  /* Cuando está visible */
+.dropdown-menu.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  /* En modo sidebar colapsado */
+  .sidebar.collapsed .user-panel {
+    justify-content: center;
+    padding: 1rem 0;
+  }
+
+  /* Estado visible con animación */
+.sidebar.collapsed .dropdown-menu.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+  
+  .sidebar.collapsed .dropdown-menu {
+    top: 50%;
+    left: calc(100% + 8px); /* flota a la derecha del icono */
+    transform: translateY(-50%);
+    width: max-content;
+    min-width: 160px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 0.5rem 0;
+    z-index: 100;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: #1c2b38;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  
+  .dropdown-item:hover {
+    background-color: #f1f5f9;
+  }
+  

@@ -1,0 +1,72 @@
+{% load static %}
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo sidebar-logo-full flex items-center justify-between p-4">
+      <img src="{% static 'icons/blume_logo.svg' %}"
+          alt="Blume"
+          class="logo w-8 h-auto"/>
+    </div>
+
+    <!-- Logo pequeño (aparece solo en colapsado) -->
+    <div class="sidebar-logo sidebar-logo-small hidden">
+      <img src="{% static 'images/logo/Blume-logotipo-07.png' %}" alt="Blume mini" class="w-[42px] h-[42px]" />
+    </div>
+
+    {% include 'layout/dropdown.html' %}
+  
+    <nav class="sidebar-nav">
+      <a href={% url 'home' %} class="nav-link">
+        <img src="{% static 'icons/house.svg' %}" alt="Inicio">
+        <span class="link-text ml-3 font-gelion">Inicio</span>
+      </a>
+      <a href={% url 'history' %} class="nav-link">
+        <img src="{% static 'icons/database.svg' %}" alt="Data histórica">
+        <span class="link-text ml-3 font-gelion">Data histórica</span>
+        
+      </a>
+      <a href="{% url 'satelite' %}" class="nav-link">
+        <img src="{% static 'icons/satellite-dish.svg' %}" alt="Datos Satelitales">
+        <span class="link-text ml-3 font-gelion">Datos Satelitales</span>
+      </a>
+      <a href="{% url 'embarcacion' %}" class="nav-link">
+        <img src="{% static 'icons/ship.svg' %}" alt="Embarcaciones">
+        <span class="link-text ml-3 font-gelion">Embarcaciones</span>
+      </a>
+  
+      <div class="sidebar-section">
+        <span class="section-full">Algoritmos</span>
+        <span class="section-short">A</span>
+      </div>
+  
+      <a href="#" class="nav-link">
+        <img src="{% static 'icons/route.svg' %}" alt="Ruteo de barcos">
+        <span class="link-text ml-3 font-gelion">Ruteo de barcos</span>
+        
+      </a>
+      <a href="#" class="nav-link">
+        <img src="{% static 'icons/activity.svg' %}" alt="Predicciones">
+        <span class="link-text ml-3 font-gelion">Predicciones</span>
+      </a>
+
+      <div class="sidebar-section">
+        <span class="section-full">Monitoreo</span>
+        <span class="section-short">M</span>
+      </div>
+
+      <!-- Pagina de Dron -->
+      <a href="{% url 'dron' %}" class="nav-link">
+        <img src="{% static 'icons/dron.svg' %}" alt="Dron">
+        <span class="link-text ml-3 font-gelion">Dron</span>
+      </a>
+    </nav>
+
+    <!-- Botón circular -->
+    <button id="sidebar-toggle"
+        class="w-8 h-8 bg-[#1c2b38] rounded-full flex items-center justify-center
+              hover:bg-[#1c2b38]/80 transition-colors duration-200"
+        aria-label="Colapsar menú">
+    <i id="toggle-icon"
+    class="fas fa-chevron-left text-white
+            transform transition-transform duration-300"></i>
+    </button>
+  </aside>
+  

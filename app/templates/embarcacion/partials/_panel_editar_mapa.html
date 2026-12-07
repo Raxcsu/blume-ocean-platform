@@ -1,0 +1,41 @@
+<div id="panel-editar-mapa" class="space-y-4 pt-4 px-4 hidden">
+    <p class="text-sm text-gray-600">Selecciona un mapa para continuar editándolo:</p>
+  
+    <div class="relative">
+      <div id="carousel-edicion" class="overflow-hidden">
+        <div class="flex gap-3 transition-transform duration-300" style="width: max-content;">
+          {% for map in user_maps %}
+          <div class="relative w-[90px] aspect-square rounded-xl border border-gray-300 bg-white text-xs text-center flex items-center justify-center cursor-pointer hover:border-blue-500 hover:ring-2 hover:ring-blue-300 transition group"
+            data-map-id="{{ map.id }}"
+            data-center="{{ map.center_lat }},{{ map.center_lon }}"
+            data-style="{{ map.style }}"
+            data-zoom="{{ map.zoom }}">
+            {{ map.name|truncatechars:10 }}
+            <button class="absolute top-1 right-1 bg-red-600 text-white text-[10px] px-[5px] py-[2px] rounded-full opacity-0 group-hover:opacity-100 transition"
+              onclick="eliminarMapa(event, {{ map.id }})" title="Eliminar mapa">✕</button>
+            <!-- dentro del .card del mapa -->
+            <div class="absolute top-1 left-1 bg-[#4275ff] text-white rounded-full text-[10px] px-1.5 py-0.5 hidden selected-check">
+              ✓
+            </div>
+          </div>
+          {% empty %}
+          <p class="text-sm text-gray-500 italic">No tienes mapas personalizados aún.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  
+    <!-- Campos para editar -->
+    <div class="grid grid-cols-2 gap-4">
+      <input type="text" id="editar-lat"
+        class="border border-gray-300 rounded-md px-3 py-2 text-sm shadow-sm" placeholder="Latitud">
+      <input type="text" id="editar-lon"
+        class="border border-gray-300 rounded-md px-3 py-2 text-sm shadow-sm" placeholder="Longitud">
+    </div>
+  
+    <button id="btnAgregarMarcadorEditar"
+      class="w-full bg-blue-100 text-darkblue rounded-md px-4 py-2 text-sm font-semibold hover:bg-blue-200 transition">
+      Agregar marcador
+    </button>
+  </div>
+  

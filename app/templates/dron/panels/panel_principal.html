@@ -1,0 +1,106 @@
+<!-- Tarjeta: Ubicación -->
+    <div class="info-card location-card">
+      <div class="card-title-with-icon">
+        <h2 class="card-title">Ubicación</h2>
+        
+        <!-- Tooltip agrupado correctamente -->
+        <div class="tooltip-container">
+          <span class="info-tooltip">?</span>
+          <div class="custom-tooltip">Haz clic en el mapa para obtener la ubicación</div>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <div class="location-row">
+          <span class="location-label">Latitud</span>
+          <span class="location-value" id="latitud-info">--</span>
+        </div>
+        <div class="location-row">
+          <span class="location-label">Longitud</span>
+          <span class="location-value" id="longitud-info">--</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Tarjeta: Filtro por Fecha -->
+  <div class="info-card filter-card">
+    <div class="card-title-with-icon">
+      <h2 class="card-title">Filtrar por fecha</h2>
+      <div class="tooltip-container">
+        <span class="info-tooltip">?</span>
+        <div class="custom-tooltip">Selecciona una fecha o haz clic en el calendario</div>
+      </div>
+    </div>
+
+    <div class="card-content">
+      <div class="date-input-wrapper">
+        <input type="text" id="filtro-fecha" class="date-input" placeholder="dd/mm/aaaa" readonly />
+        <span class="calendar-icon" id="calendar-trigger">
+          <!-- Ícono de calendario SVG -->
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
+            <path stroke="#4275ff" stroke-width="1.5" d="M8 2v2m8-2v2m-8 0h8m4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8m16 0H4m4 4h.01M8 16h.01M12 12h.01M12 16h.01M16 12h.01M16 16h.01"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+
+   <!-- Tarjeta: Área total -->
+  <div class="info-card area-card">
+    <div class="zona-header">
+      <h2 class="card-title">Área total</h2>
+
+      <!-- Tooltip a la izquierda del icono -->
+      <div class="tooltip-container">
+        <span class="info-tooltip">?</span>
+        <div class="custom-tooltip">
+          Representa el área en km² de la región seleccionada en el mapa.
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista previa del área / ícono de acción -->
+    <div class="zona-preview" id="zona-preview">
+      <!-- Si no hay geometría aún -->
+      <div class="zona-placeholder">
+        <svg class="geo-icon" viewBox="0 0 24 24" fill="none">
+          <path stroke="#94a3b8" stroke-width="1.5" d="M4 4h16v16H4z"/>
+          <path stroke="#94a3b8" stroke-width="1.5" d="M4 9h16M9 4v16"/>
+        </svg>
+        <p>Selecciona una región en el mapa</p>
+      </div>
+    </div>
+
+    <!-- Medida en km² -->
+    <div class="zona-medida">
+      <div class="area-value">
+        <span id="area-zona">--</span>
+        <span class="area-unit">km²</span>
+      </div>
+    </div>
+  </div>
+
+
+
+    <!-- Tarjeta: Especies Marinas -->
+    <div class="info-card species-card" style="flex: 1;">
+      <div class="card-title-with-icon">
+        <h2 class="card-title">Especies Marinas</h2>
+        <div class="tooltip-container">
+          <span class="info-tooltip">?</span>
+          <div class="custom-tooltip">Muestra las colonias o grupos de la especie seleccionada en la zona activa.</div>
+        </div>
+      </div>
+
+      <div class="card-content" style="display: flex; flex-direction: column; height: 100%;">
+        <select id="selector-especie" class="species-select">
+          <option value="pinguinos">Pingüinos</option>
+          <option value="nutrias">Nutrias</option>
+        </select>
+
+        <!-- Contenedor dinámico que ocupa todo el alto restante -->
+        <div id="especie-datos" class="species-data scrollable-species"></div>
+      </div>
+    </div>

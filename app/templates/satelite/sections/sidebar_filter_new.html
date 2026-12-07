@@ -1,0 +1,118 @@
+<aside class="satelite-aside">
+
+  <!-- Encabezado -->
+  <div class="satelite-aside-header">
+    <h2>Información Satelital</h2>
+  </div>
+
+  <div class="satelite-aside-content">
+
+    <!-- Tarjeta de Datos -->
+    <section class="satelite-card data-card">
+      <div class="card-title-with-icon">
+        <h3 class="card-title">Datos actuales</h3>
+        <div class="tooltip-container">
+          <span class="info-tooltip">?</span>
+          <div class="custom-tooltip">Valores del punto seleccionado en el mapa.</div>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="data-row">
+          <span class="data-label">Temperatura</span>
+          <span class="data-value satelite-data-temperature">--</span>
+          <span class="data-unit">°C</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Salinidad</span>
+          <span class="data-value satelite-data-salinity">--</span>
+          <span class="data-unit">‰</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Coordenadas</span>
+          <span class="data-value satelite-data-coords">--</span>
+          <span class="data-unit"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjeta de Leyenda -->
+    <section class="satelite-card legend-card">
+      <div class="card-title-with-icon">
+        <h3 class="card-title">Leyenda &amp; Zona</h3>
+        <div class="tooltip-container">
+          <span class="info-tooltip">?</span>
+          <div class="custom-tooltip">Escala y análisis de la zona alrededor del punto.</div>
+        </div>
+      </div>
+
+      <!-- Leyenda continua -->
+      <div class="satelite-map-leyenda">
+        <div class="legend-gradient"></div>
+        <div class="legend-labels">
+          <span>Mín</span><span>Máx</span>
+        </div>
+      </div>
+
+      <!-- Selector zona -->
+      <div class="zone-selector">
+        <label>Zona:&nbsp;
+          <select class="satelite-select-max-min" id="zone-shape">
+            <option value="circular">Circular</option>
+            <option value="cuadrada">Cuadrada</option>
+            <option value="custom">Personalizada</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Análisis de zona -->
+      <div class="satelite-max-min-detail">
+        <canvas id="satelite-max-min-chart"></canvas>
+
+        <div class="satelite-max-min-data">
+          <div class="satelite-max-min-data-item">
+            <span class="satelite-max-min-title">Máximo:</span>
+            <span class="satelite-max-min-value" id="max-value">--</span>
+          </div>
+          <div class="satelite-max-min-data-item">
+            <span class="satelite-max-min-title">Mínimo:</span>
+            <span class="satelite-max-min-value" id="min-value">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjeta de Zona Personalizada -->
+    <section class="satelite-card zone-card">
+      <div class="card-title-with-icon">
+        <h3 class="card-title">Definir zona</h3>
+        <div class="tooltip-container">
+          <span class="info-tooltip">?</span>
+          <div class="custom-tooltip">Dibuja un polígono o círculo para analizar sus datos.</div>
+        </div>
+      </div>
+
+      <!-- Vista previa -->
+      <div class="zona-preview" id="zona-preview">
+        <div class="zona-placeholder">
+          <svg class="geo-icon" viewBox="0 0 24 24" fill="none">
+            <path stroke="#94a3b8" stroke-width="1.5" d="M4 4h16v16H4z"/>
+            <path stroke="#94a3b8" stroke-width="1.5" d="M4 9h16M9 4v16"/>
+          </svg>
+          <p>Selecciona una región en el mapa</p>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="zone-actions">
+        <button id="btn-draw" class="action-btn small primary" data-tooltip="Dibujar zona">
+          <i class="fas fa-draw-polygon"></i>
+        </button>
+        <button id="btn-delete-zone" class="action-btn small outline" data-tooltip="Borrar dibujo">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </section>
+
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+<aside class="satelite-aside">
+  
+  <!-- Encabezado fijo -->
+  <div class="satelite-aside-header">
+    <h2 id="aside-title">Información Satelital</h2>
+    <div class="layer-indicator" id="layer-indicator">
+      <span class="layer-name" id="current-layer-name">--</span>
+      <span class="layer-status" id="current-layer-status"></span>
+    </div>
+  </div>
+
+  <!-- Contenido dinámico que se llena por JavaScript -->
+  <div class="satelite-aside-content" id="dynamic-sidebar-content">
+    <!-- Placeholder inicial -->
+    <div class="placeholder-content" id="sidebar-placeholder">
+      <div class="placeholder-icon">
+        <i class="fas fa-satellite"></i>
+      </div>
+      <p>Selecciona una capa para ver información</p>
+    </div>
+  </div>
+
+  <!-- Loader para cambios de contenido -->
+  <div class="sidebar-loader hidden" id="sidebar-loader">
+    <div class="spinner"></div>
+    <span>Cargando información...</span>
+  </div>
+
+</aside>

@@ -1,0 +1,776 @@
+/* -------------------------------------------------------------------
+   Reset y contenedor principal
+------------------------------------------------------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Gelion', sans-serif; /* Fuente personalizada */
+  }
+.main-content{
+    padding:0;
+}
+
+/* Oculto */
+.hidden {
+  display: none !important;
+}
+  /* Contenedor principal que utiliza Flexbox para dividir la pantalla */
+  .layout-container {
+    display: flex;
+    height: 100vh; /* Ocupa toda la altura de la ventana */
+    overflow: hidden;
+    margin: 0;
+  }
+/* -------------------------------------------------------------------
+   Escritorio: 75% | 25%
+------------------------------------------------------------------- */
+  /* Panel Izquierdo */
+  .left-panel {
+    flex: 0 0 75%;          /* flex-grow:0; flex-shrink:0; flex-basis:75% */
+    max-width: 75%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .right-panel-wrapper {
+  flex: 0 0 25%;
+  max-width: 25%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  height: 100vh;
+  overflow: hidden; /* evita scroll general del panel */
+  gap: 0.5rem;
+  box-sizing: border-box;
+  }
+
+  .tab-switcher {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 1rem;
+  }
+
+  /* Panel Derecho */
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    background-color: #f9fafb;
+    height: 100vh;
+    overflow: hidden; /* evita scroll general del panel */
+    gap: 1.25rem;
+    box-sizing: border-box;
+  }
+
+
+/* -------------------------------------------------------------------
+   El mapa siempre con toda la zona de su padre
+------------------------------------------------------------------- */
+#map-container {
+    flex: 1;
+    min-height: 0;    /* crucial para que flex no colapse */
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  
+/* -------------------------------------------------------------------
+   Titulos y secciones de información
+------------------------------------------------------------------- */
+  
+  /* Títulos de secciones */
+  .section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e3a8a; /* Azul oscuro */
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Secciones de información */
+  .info-section p {
+    font-size: 0.875rem;
+    color: #4b5563; /* Gris medio */
+  }
+  
+  /* Input de fecha */
+  .date-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+  }
+  
+  /* Encabezado de especies */
+  .species-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Selector de especies */
+  .species-select {
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Contenedor de datos de especies */
+  .species-data {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+/* ====================================================================
+   TÍTULO: Ajustes Responsivos para Panel Derecho (<768px)
+   - Panel derecho aparece debajo en móvil, ocupar ancho completo.
+============================================================================ */
+@media (max-width: 768px) {
+  .right-panel {
+    flex: none;
+    width: 100%;
+    padding: 1rem;            /* Ajustar padding en móvil */
+  }
+  /* Dentro del móvil, las tarjetas ocuparán ancho completo y se apilarán */
+  .info-card {
+    width: 100%;
+  }
+  .species-data {
+    grid-template-columns: 1fr; /* Una sola columna para especies */
+  }
+}
+/* -------------------------------------------------------------------
+   Responsivo (<768px): columnas apiladas
+------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .layout-container {
+      flex-direction: column;
+      height: 100vh;
+    }
+  
+    /* Panel izquierdo: mapa 50vh + cámara 200px */
+    .left-panel {
+      flex: none;
+      width: 100%;
+      height: auto;           /* dejémoslo auto para que crezca con su contenido */
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #map-container {
+      height: 50vh;          /* Mapa ocupa la mitad de la pantalla */
+    }
+  }
+
+  /* ============================================================================
+   TÍTULO: Sección Cámaras – Contenedor y Título
+   - Define el estilo del contenedor principal (.camera-section) y del título.
+   - Separa visualmente la sección de Cámaras del mapa con un borde y un padding.
+============================================================================ */
+.camera-section {
+  /* Altura fija para contener el carrusel + título */
+  height: 280px; /* Aumentado ligeramente para dejar espacio a botones de navegación */
+  border-top: 1px solid #f3f4f6; /* Línea superior que separa del mapa */
+  padding: 0.75rem; /* Espacio interno alrededor del contenido */
+  background-color: #ffffff; /* Fondo blanco para un aspecto limpio */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Separación entre título y carrusel */
+  box-sizing: border-box;
+}
+/* ============================================================================
+   TÍTULO: Estilo del Título de la Sección de Cámaras
+   - Ajusta tipografía y color según la identidad de Blume.
+   - Asegura un espaciado inferior para delimitarlo del carrusel.
+============================================================================ */
+.camera-section .section-title {
+  font-size: 1.125rem;      /* Mismo tamaño que otros títulos (18px aprox.) */
+  font-weight: 600;         /* Semibold para resaltar */
+  color: #1c2b38;           /* Gris azulado oscuro (identidad Blume) */
+  margin: 0;                /* Sin margen extra */
+  padding-bottom: 0.25rem;  /* Espacio inferior */
+  border-bottom: 2px solid #1c2b38; /* Línea azul principal de Blume */
+}
+
+/* ============================================================================
+   TÍTULO: Contenedor del Carrusel de Cámaras
+   - Crea una “ventana” con overflow hidden para mostrar 4 cámaras simultáneamente.
+   - Posicionamiento relativo para los botones de navegación sobrepuestos.
+============================================================================ */
+.camera-carousel-wrapper {
+  position: relative;       /* Para posicionar botones encima */
+  flex: 1;                  /* Ocupa todo el espacio restante dentro de .camera-section */
+  overflow: hidden;         /* Oculta todo lo que esté fuera de los límites visibles */
+  display: flex;
+  min-height: 0; /* Crucial para que flexbox no colapse el alto */
+  align-items: center;      /* Centra verticalmente los items */
+  /* ---- Novedad: padding horizontal para que las flechas queden “fuera” ---- */
+  padding: 0 2.8rem;            /* 2.5rem = 40px (ancho de flecha + margen) */
+}
+
+/* ============================================================================
+   TÍTULO: Lista de Cámaras (#camara-lista)
+   - Estructura horizontal (flex), sin wrap para que todos estén en línea.
+   - Cada .camera-item ocupa un 25% del ancho (4 visibles al mismo tiempo).
+============================================================================ */
+.camera-list {
+  display: flex;            /* Coloca los ítems uno junto al otro */
+  flex-wrap: nowrap;        /* Evita que los ítems pasen a la siguiente línea */
+  gap: 0.5rem;              /* Separación horizontal entre cameras */
+  transition: transform 0.3s ease; /* Animación suave al desplazarse */
+  will-change: transform;   /* Optimización de rendimiento para animaciones */
+  height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  padding-right: 1.5rem;
+}
+
+/* ============================================================================
+   TÍTULO: Ítem individual de Cámara (Placeholder o Video)
+   - Cada .camera-item ocupa exactamente 25% del ancho de su contenedor padre.
+   - Tiene un fondo gris claro, borde redondeado y texto centrado.
+============================================================================ */
+.camera-item {
+  flex: 0 0 25%;            /* No crece ni encoge, ocupa el 25% del ancho */
+  max-width: 25%;           /* Máximo 25% para mantener 4 items visibles */
+  height: 100%;             /* Altura total del contenedor de carrusel */
+  background-color: #f3f4f6;/* Gris muy claro para indicar “placeholder” */
+  border: 1px solid #d1d5db;/* Borde suave para delimitar la tarjeta */
+  border-radius: 0.5rem;    /* Esquinas redondeadas de 8px */
+  display: flex;
+  align-items: stretch;      /* Centrado vertical del texto */
+  justify-content: stretch;  /* Centrado horizontal del texto */
+  position: relative;       /* Para cualquier overlay futuro */
+  font-family: 'Gelion', sans-serif; /* Fuente corporativa */
+  color: #4b5563;           /* Gris medio para el texto */
+  font-size: 0.875rem;      /* Tamaño de texto de 14px aprox. */
+}
+
+/* ============================================================================
+   TÍTULO: Texto dentro del Placeholder
+   - Ajusta la alineación y legibilidad del mensaje “Video no disponible”.
+============================================================================ */
+.camera-item .video-placeholder {
+  text-align: center;       /* Centra el texto */
+  padding: 0.5rem;          /* Pequeño padding para darle espacio al texto */
+}
+
+/* ============================================================================
+   TÍTULO: Botones de Navegación del Carrusel (Izquierda / Derecha)
+   - Posicionados absolutamente sobre los costados del carrusel.
+   - Tienen fondo semitransparente, icono de flecha, y efecto hover.
+============================================================================ */
+.carousel-button {
+  position: absolute;
+  top: 50%;                             /* Centra verticalmente */
+  transform: translateY(-50%);          /* Ajusta para centramiento exacto */
+  width: 2rem;                          /* 32px de ancho */
+  height: 100%;                         /* 32px de alto */
+  background-color: transparent;
+  border: 1px solid #cbd5e1;    /* Borde gris suave */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  z-index: 10;                          /* Sobrepuesto a la lista */
+}
+
+.carousel-button i {
+  color: #1c2b38;
+  font-size: 1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-button:hover i {
+  color: #f9f9fa;
+  transform: scale(1.1) translateX(1px); /* Ajusta para prev/next */
+}
+
+.carousel-button:hover {
+  background-color: rgba(28, 43, 56, 0.9); /* Más opaco al pasar el mouse */
+}
+
+/* Flecha izquierda */
+.carousel-button.prev {
+  left: 0.5rem;        /* Separado 8px del borde izquierdo */
+}
+
+/* Flecha derecha */
+.carousel-button.next {
+  right: 0.5rem;       /* Separado 8px del borde derecho */
+}
+
+
+/* ============================================================================
+   TÍTULO: Media Queries para versión móvil (<768px)
+   - Ajusta el carrusel para que muestre solo 2 cámaras a la vez en pantallas pequeñas.
+============================================================================ */
+@media (max-width: 768px) {
+  .camera-item {
+    flex: 0 0 50%;       /* 2 ítems visibles (50% ancho cada uno) */
+    max-width: 50%;
+  }
+}
+
+/* ============================================================================
+   TÍTULO: Ajustes Responsivos (<480px)
+   - En versiones muy reducidas, muestra 1 cámara a la vez.
+============================================================================ */
+@media (max-width: 480px) {
+  .camera-item {
+    flex: 0 0 100%;      /* 1 ítem visible (100% ancho) */
+    max-width: 100%;
+  }
+
+  .carousel-button.prev, 
+  .carousel-button.next {
+    display: none;       /* Ocultar botones en pantallas muy pequeñas (swipe) */
+  }
+}
+
+.video-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+}
+
+
+.video-wrapper.loading {
+  position: relative;
+  background-color: #000;
+}
+
+.video-wrapper.loading .loader-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 3px solid #ffffff33;
+  border-top-color: #4275ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  max-height: 100%; /* evita desbordamiento */
+  object-fit: cover;
+  background-color: black;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   TÍTULO: Tarjeta interactiva de Ubicación
+   - Diseño minimalista y profesional.
+   - Tipografía pequeña, espaciado limpio y sin rayas molestas.
+   - Incorpora tooltip de ayuda.
+============================================================ */
+
+/* Contenedor del título con ícono */
+.card-title-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+/* Título principal reducido y sobrio */
+.card-title {
+  font-family: 'Gelion', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem; /* 14px aprox */
+  color: #1c2b38;
+  margin: 0;
+}
+
+
+
+/* Contenedor del contenido */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Cada fila: etiqueta + valor */
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  background-color: #f9fafb;
+}
+
+/* Etiquetas pequeñas */
+.location-label {
+  font-family: 'Gelion', sans-serif;
+  font-size: 0.75rem;        /* 12px */
+  font-weight: 500;
+  color: #64748b;            /* gris neutro */
+}
+
+/* Valores destacados */
+.location-value {
+  font-family: 'Gelion', sans-serif;
+  font-size: 0.75rem;        /* 12px */
+  font-weight: 600;
+  color: #1c2b38;
+}
+
+/* Responsive opcional */
+@media (max-width: 768px) {
+  .card-title-with-icon {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+
+/* ============================================================
+   TÍTULO: Tarjeta de filtro por fecha (Estilo corporativo)
+   - Diseño limpio con ícono de calendario y campo alineado.
+============================================================ */
+
+/* ================================
+   Estilo de input con ícono
+================================ */
+
+.info-card{
+  margin-top:10px;
+}
+
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.date-input {
+  width: 100%;
+  padding: 0.35rem 2.5rem 0.35rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-family: 'Gelion', sans-serif;
+  font-size: 0.875rem;
+  background-color: #ffffff;
+  color: #1c2b38;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #4275ff;
+  box-shadow: 0 0 0 2px rgba(66, 117, 255, 0.2);
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.calendar-icon svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: #4275ff;
+}
+
+/* =============================================================
+   TÍTULO: Tarjeta de Área Total
+   - Estilo limpio, profesional y centrado en el valor.
+============================================================= */
+
+/* Contenedor visual principal */
+.area-highlight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+/* Estilo del valor numérico + unidad */
+.area-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-family: 'Gelion', sans-serif;
+  font-weight: 700;
+  color: #1c2b38;
+}
+
+/* Número principal */
+.area-value span#area-zona {
+  font-size: 1.75rem; /* ~28px */
+  line-height: 1;
+}
+
+/* Unidad (km²) más pequeña */
+.area-unit {
+  font-size: 0.875rem; /* ~14px */
+  color: #64748b;
+}
+
+/* Responsive: reducir tamaño en móvil */
+@media (max-width: 768px) {
+  .area-value span#area-zona {
+    font-size: 1.5rem;
+  }
+}
+
+
+/* =====================================
+   Estilo para la tarjeta de Área total
+===================================== */
+
+.zona-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+/* Vista previa o mensaje */
+.zona-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.zona-preview img.zona-snapshot {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;  /* Cambia a 'cover' si prefieres recorte en lugar de quepan bordes */
+  border-radius: 0.5rem;
+  display: block;
+}
+
+.zona-preview:hover {
+  background-color: #f1f5f9;
+}
+
+.zona-placeholder {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.geo-icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Valor numérico */
+.zona-medida {
+  text-align: center;
+}
+
+.area-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-family: 'Gelion', sans-serif;
+  font-weight: 700;
+  color: #1c2b38;
+}
+
+.area-value span#area-zona {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.area-unit {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+
+/* =============================================
+   TÍTULO: Selector de especie
+============================================= */
+.species-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-family: 'Gelion', sans-serif;
+  font-size: 0.875rem;
+  color: #1c2b38;
+  background-color: #ffffff;
+}
+
+/* =============================================
+   TÍTULO: Contenedor de especies dinámicas
+============================================= */
+.scrollable-species {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  max-height: 80%; /* ajustable según layout */
+  padding-right: 0.25rem;
+  width: 100%;
+  height: 100%;
+}
+
+/* =============================================
+   TÍTULO: Tarjeta individual de especie
+============================================= */
+.species-card-inner {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  padding: 0.75rem;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: 'Gelion', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  height: 85%;
+}
+
+.species-card-inner:hover {
+  box-shadow: 0 4px 8px rgba(66, 117, 255, 0.15);
+}
+
+/* Ícono representativo */
+.species-card-inner::before {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 48px;
+  height: 48px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08;
+}
+
+/* Texto */
+.species-card-inner .text-sm {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #1c2b38;
+}
+
+.species-card-inner .text-xs {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.species-card-inner img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-bottom: 0.25rem;
+}
+
+/* Personaliza el calendario Flatpickr */
+.flatpickr-calendar {
+  font-family: 'Gelion', sans-serif;
+  font-size: 13px; /* Cambia este valor según necesidad */
+}
+
+.flatpickr-day {
+  font-size: 10px;
+}
+
+.flatpickr-months .flatpickr-month {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1c2b38; /* Gris azulado Blume */
+}
+
+.flatpickr-weekday {
+  font-size: 11px;
+  color: #4275ff; /* Azul Blume */
+}
+
+
+/* ============================================================================
+   TÍTULO: Navegación tipo Tabs
+   - Estilo para la navegación entre paneles de información y configuración.
+
+============================================================================ */
+
+
+.tab-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: 'Gelion', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1c2b38;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background-color: #f8fafc;
+}
+
+.tab-btn.active {
+  color: #4275ff;
+  font-weight: 600;
+  border-bottom: 2px solid #4275ff;
+  background-color: #ffffff;
+}
+
+
+.ia-upload-label.uploaded {
+  border: 2px solid #4275ff;
+  background-color: #f0f8ff;
+}
+
+.upload-status {
+  font-size: 0.75rem;
+  color: #4275ff;
+  margin-left: 0.25rem;
+  font-weight: 600;
+}

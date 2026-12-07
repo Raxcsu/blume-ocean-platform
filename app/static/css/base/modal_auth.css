@@ -1,0 +1,198 @@
+/* Modal más grande */
+.auth-card.xl-modal {
+    max-width: 520px;
+    padding: 2.5rem 2.75rem;
+  }
+  
+  /* Logo de Blume */
+  .auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
+  .blume-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Botón más grande */
+  .large-button {
+    font-size: 1rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    background-color: #4275ff;
+    transition: background-color 0.3s ease;
+  }
+  
+  .large-button:hover {
+    background-color: #335fd1;
+  }
+
+/* === Modal General === */
+.auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+  }
+  
+  .auth-modal.hidden {
+    display: none;
+  }
+  
+  /* === Tarjeta central === */
+  .auth-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Gelion', sans-serif;
+    position: relative;
+  }
+  
+  /* === Título del modal === */
+  .auth-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1c2b38;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  
+  /* === Formularios === */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  /* === Inputs y selects === */
+  .input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    background-color: #ffffff;
+    color: #1c2b38;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease;
+  }
+  
+  .input:focus {
+    outline: none;
+    border-color: #4275ff;
+    box-shadow: 0 0 0 2px rgba(66, 117, 255, 0.2);
+  }
+  
+  /* === Botón principal === */
+  .auth-button {
+    background-color: #4275ff;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .auth-button:hover {
+    background-color: #3366e6;
+  }
+  
+  /* === Texto de cambio de modo === */
+  .auth-switch {
+    font-size: 0.75rem;
+    text-align: center;
+    color: #64748b;
+  }
+  
+  .switch-link {
+    background: none;
+    border: none;
+    color: #4275ff;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.75rem;
+    margin-left: 0.25rem;
+  }
+  
+  /* === Error text === */
+  .error-text {
+    font-size: 0.75rem;
+    color: #dc2626;
+  }
+  
+  /* === Botón cerrar === */
+  .auth-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  
+  .auth-close:hover {
+    color: #1c2b38;
+  }
+  
+  /* === Tooltip ya definido === */
+  .with-tooltip {
+    position: relative;
+  }
+  
+  /* Ya usas tooltip-container, info-tooltip y custom-tooltip en tu CSS actual */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+  
+  .form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1c2b38;
+  }
+  
+  .btn-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-top: 2px solid #4275ff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  

@@ -1,0 +1,54 @@
+# === Python / Django ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.sqlite3
+.env
+.env.*
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+
+# Evitamos cualquier archivo csv
+*.csv
+
+# Django media/static (si generas artefactos)
+media/
+staticfiles/
+# Evitar subir las claves de tu proyecto
+keys/*.json
+
+# === Ultralytics / Pesados ===
+runs/
+datasets/
+**/*.pt
+**/*.onnx
+**/*.engine
+**/*.mp4
+**/*.mov
+**/*.webm
+
+# === Node ===
+node_modules/
+dist/
+build/
+
+# === IDE / SO ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# === Claves/Secretos ===
+keys/
+
+# Private / client data
+.vs/
+keys/
+*.xlsx
+*.geojson
+*.kml
+db*.sqlite3

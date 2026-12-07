@@ -1,0 +1,49 @@
+<div class="info-card">
+  <div class="card-title-with-icon">
+    <h2 class="card-title">Subir archivo</h2>
+    <div class="tooltip-container">
+      <span class="info-tooltip">?</span>
+      <div class="custom-tooltip">Sube una imagen o video para detectar leones marinos</div>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <label for="ia-input" class="ia-upload-label" id="upload-label">
+      <span class="upload-icon"><i class="fas fa-upload"></i></span>
+      <span class="upload-text">Seleccionar archivo</span>
+      <span class="upload-status"></span>
+      <input type="file" id="ia-input" accept="image/*,video/*" multiple class="hidden" />
+    </label>
+
+    <button id="btn-predict" class="btn-predict">Predecir</button>
+  </div>
+</div>
+
+<!-- Tarjeta: Resultado -->
+<div class="info-card">
+  <div class="card-title-with-icon">
+    <h2 class="card-title">Resultado</h2>
+    <div class="tooltip-container">
+      <span class="info-tooltip">?</span>
+      <div class="custom-tooltip">Aquí se mostrará el resultado del modelo YOLO</div>
+    </div>
+  </div>
+
+  <!-- Vista del resultado -->
+    <div class="view-toggle">
+    <button class="view-btn active" data-view="grid" title="Vista en cuadrícula">
+        <i class="fas fa-th-large"></i>
+    </button>
+    <button class="view-btn" data-view="list" title="Vista en lista">
+        <i class="fas fa-list"></i>
+    </button>
+    <button class="view-btn" data-view="large" title="Vista ampliada">
+        <i class="fas fa-expand"></i>
+    </button>
+    </div>
+
+
+  <div class="card-content ia-result-container" id="ia-result">
+    <p class="text-sm text-gray-500">Aún no hay predicción.</p>
+  </div>
+</div>

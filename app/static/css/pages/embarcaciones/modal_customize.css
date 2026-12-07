@@ -1,0 +1,217 @@
+/* -------------------------------------- */
+/* Estilos generales del contenedor modal */
+/* -------------------------------------- */
+.modal-customize {
+    display: none; /* Se muestra con JS al abrir */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; /* Asegúrate de poner un índice mayor que el resto */
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal-customize.active {
+    display: flex; /* Cuando el modal está activo */
+  }
+  
+  /* -------------------------------------- */
+  /* Contenido del modal                    */
+  /* -------------------------------------- */
+  .modal-content {
+    background-color: #fff;
+    width: 600px;
+    max-width: 90%;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* -------------------------------------- */
+  /* Encabezado del Modal                   */
+  /* -------------------------------------- */
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 1rem;
+  }
+  
+  .modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .close-modal {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+  
+  .close-modal:hover {
+    opacity: 0.7;
+  }
+  
+  /* -------------------------------------- */
+  /* Cuerpo del Modal                       */
+  /* -------------------------------------- */
+  .modal-body {
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+    max-height: 70vh; /* Para que no se desborde si hay mucho contenido */
+  }
+  
+  /* -------------------------------------- */
+  /* Secciones internas                     */
+  /* -------------------------------------- */
+  .section-map-type,
+  .section-markers,
+  .section-file {
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.875rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* -------------------------------------- */
+  /* Tipo de mapa                           */
+  /* -------------------------------------- */
+  .map-type-options {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .map-type-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  
+  /* -------------------------------------- */
+  /* Marcadores                             */
+  /* -------------------------------------- */
+  .section-markers .icon-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .icon-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .icon-option input[type="radio"] {
+    display: none;
+  }
+  
+  .icon-option img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  
+  .icon-option input[type="radio"]:checked + img {
+    border-color: #3498db; /* Ej: color principal */
+  }
+  
+  .marker-actions {
+    margin-top: 1rem;
+  }
+  
+  .btn-add-marker {
+    background-color: #3498db;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .btn-add-marker:hover {
+    background-color: #2978b5;
+  }
+  
+  /* -------------------------------------- */
+  /* Cargar puntos desde archivo            */
+  /* -------------------------------------- */
+  .file-input-wrapper {
+    margin-top: 0.5rem;
+  }
+  
+  .file-input-wrapper input[type="file"] {
+    display: block;
+    width: 100%;
+  }
+  
+  /* -------------------------------------- */
+  /* Pie del Modal                          */
+  /* -------------------------------------- */
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: #f1f1f1;
+  }
+  
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .btn-cancel {
+    background-color: #aaa;
+    color: #fff;
+  }
+  
+  .btn-cancel:hover {
+    background-color: #888;
+  }
+  
+  .btn-save {
+    background-color: #3498db;
+    color: #fff;
+  }
+  
+  .btn-save:hover {
+    background-color: #2978b5;
+  }
+  
+
+  /* En tu modal_customize.css */
+.modal-customize {
+    display: none; /* Oculto por defecto */
+    /* Estilos para posicionar el modal donde desees */
+  }
+  
+  .sidebar-section {
+    display: block; /* Visible por defecto */
+  }

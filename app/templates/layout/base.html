@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Blume Monitoring{% endblock %}</title>
+
+  <!-- Tipografía corporativa Gelion -->
+  <link href="https://fonts.googleapis.com/css2?family=Gelion:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="..." crossorigin="anonymous">
+
+  <!-- Estilos globales y layout -->
+  <link rel="stylesheet" href="{% static 'css/base/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base/footer.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base/dropdown.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base/modal_auth.css' %}">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+  <!-- Tailwind CSS CDN + configuración de marca -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            gelion: ['"Gelion"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#4275ff',
+            navy: '#000080',
+            aqua: '#57b6ae',
+            darkblue: '#1c2b38',
+          }
+        }
+      }
+    }
+  </script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const collapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+    if (collapsed) {
+      sidebar?.classList.add('collapsed');
+    }
+  </script>
+  {% block page_css %}{% endblock %}
+</head>
+
+<body>
+    <div class="layout-shell">
+      <div class="layout-container">
+        {% include 'layout/sidebar.html' %}
+        <div class="main-content">
+          <main class="page-content">
+            {% block content %}{% endblock %}
+          </main>
+        </div>
+      </div>
+  
+      {% include 'layout/footer.html' %}
+    </div>
+    <!-- Modal de inicio de sesión -->
+    {% include 'layout/login_modal.html' %}
+
+    <script>
+      // Solo mostrar modal por parámetro 'next' si no acabamos de loguearnos
+      const urlParams = new URLSearchParams(window.location.search);
+      const justLoggedIn = sessionStorage.getItem('justLoggedIn');
+      const loginTimestamp = sessionStorage.getItem('loginTimestamp');
+      const now = Date.now();
+      
+      // Si acabamos de loguearnos hace menos de 5 segundos, no mostrar modal
+      const recentLogin = justLoggedIn || (loginTimestamp && (now - parseInt(loginTimestamp)) < 5000);
+      
+      if (urlParams.get("next") && !recentLogin && !window.loginModalBlocked) {
+        console.log('📱 Modal opened via next parameter');
+        document.getElementById('auth-modal')?.classList.remove('hidden');
+        if (typeof toggleAuthMode !== 'undefined') {
+          toggleAuthMode('login');
+        }
+      } else if (urlParams.get("next") && recentLogin) {
+        console.log('🛡️ Modal blocked - user just logged in, ignoring next parameter');
+        // Limpiar el parámetro next de la URL sin recargar
+        const newUrl = new URL(window.location);
+        newUrl.searchParams.delete('next');
+        window.history.replaceState({}, '', newUrl);
+      }
+    </script>
+</body>
+
+<script>  
+  window.ajaxLoginUrl = "{% url 'ajax_login' %}";
+  window.ajaxRegisterUrl = "{% url 'ajax_register' %}";
+</script>
+
+  <!-- Javascript del layout -->
+<script src="{% static "js/pages/layout/sidebar.js" %}"></script>
+<script src="{% static "js/pages/layout/login_modal.js" %}"></script>
+<script src="{% static "js/pages/layout/dropdown.js" %}"></script>
+{% block page_js %}{% endblock %}
+</html>

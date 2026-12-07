@@ -1,0 +1,90 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/pages/embarcaciones/embarcaciones.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<section class="flex flex-col h-full w-full bg-white text-darkblue font-gelion">
+  <div class="flex flex-row h-[calc(100vh-4rem)]">
+        <!-- Mapa -->
+    <div class="flex-1 relative">
+      <!-- Mapa -->
+      <div id="map-container" class="absolute inset-0 z-0 h-full w-full"></div>
+      <div id="custom-map-container" class="absolute inset-0 z-0 h-full w-full hidden"></div>
+      <!-- Botón flotante Personalizar (arriba derecha) -->
+      <div class="absolute top-4 right-4 z-30">
+        <button id="btn-customize-map"
+          class="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-xl hover:bg-blue-600 shadow-lg backdrop-blur">
+          <i class="lucide lucide-wrench text-white"></i>
+          <span class="text-sm font-medium tracking-wide">Personalizar</span>
+        </button>
+      </div>
+    
+      <!-- Botón flotante Alejar (abajo derecha) -->
+      <div class="absolute bottom-4 right-4 z-30">
+        <button id="btn-zoom-out"
+          class="w-11 h-11 bg-white text-darkblue border border-gray-300 rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 transition-all duration-150 flex items-center justify-center"
+          title="Alejar vista">
+          <i class="fas fa-search-minus text-[18px]"></i>
+        </button>
+      </div>
+    </div>
+        
+
+    <!-- Sidebar -->
+    <aside class="w-[380px] min-w-[340px] border-r border-gray-200 bg-white overflow-y-auto flex flex-col shadow-md z-10">
+      <select id="style-selector" class="bg-white border border-gray-300 rounded px-2 py-1 text-sm shadow">
+        <option value="mapbox://styles/mapbox/streets-v12">Streets</option>
+        <option value="mapbox://styles/mapbox/outdoors-v12">Outdoors</option>
+        <option value="mapbox://styles/mapbox/light-v11">Light</option>
+        <option value="mapbox://styles/mapbox/dark-v11">Dark</option>
+        <option value="mapbox://styles/mapbox/satellite-v9">Satellite</option>
+        <option value="mapbox://styles/mapbox/satellite-streets-v12">Satellite Streets</option>
+        <option value="mapbox://styles/mapbox/navigation-day-v1">Navigation Day</option>
+        <option value="mapbox://styles/mapbox/navigation-night-v1">Navigation Night</option>
+      </select>
+
+      <div id="layer-toggle" class="flex gap-2 m-2">
+        <button data-layer="heatmap" class="btn-capa bg-blue-500 text-white px-3 py-1 rounded">Zonas de calor</button>
+        <button data-layer="celdas" class="btn-capa bg-gray-500 text-white px-3 py-1 rounded">Celdas</button>
+      </div>
+      
+      <!-- Vista General -->
+      <div id="sidebar-general">
+        {% include 'embarcacion/partials/_sidebar_tabs.html' %}
+        {% include 'embarcacion/partials/_sidebar_filters.html' %}
+        {% include 'embarcacion/partials/_sidebar_empresas.html' %}
+      </div>
+      <!-- Vista Personalizar -->
+      <div id="sidebar-personalizar" class="hidden px-4 py-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-darkblue">Personalizar Mapa</h2>
+          <button id="btn-volver-general" class="text-sm text-blue-600 hover:underline">
+            ← Volver
+          </button>
+        </div>
+        {% include 'embarcacion/partials/_modal_customize.html' %}
+      </div>
+    </aside>
+  </div>
+{% endblock %}
+
+{% block page_js %}
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+  const MAPBOX_TOKEN = "{{ mapbox_token }}";
+  const MARKERS = {{ markers|safe }};
+</script>
+<script>
+  const geoJsonUrl = "{% static 'data/peru_departamentos.geojson' %}";
+</script>
+<script src="{% static 'js/pages/embarcaciones/index.js' %}"></script>
+<script src="{% static 'js/pages/embarcaciones/embarcaciones.js' %}"></script>
+<script src="{% static 'js/pages/embarcaciones/zonasCaptura.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+/* ----- Footer ----- */
+.footer-full {
+    background-color: #ffffff;
+    border-top: 1px solid var(--color-border);
+    padding: 2rem 3rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 180px;
+  }
+  
+  .footer-logo {
+    width: 60px; /* Aumenta el ancho del logo, puedes probar 50px o 60px */
+    height: auto; /* Esto mantiene la proporción original */
+    object-fit: contain; /* Evita que se deforme si por error se fuerza una altura */
+    display: block; /* Asegura que se comporte como un bloque (sin margen inesperado) */
+  }
+  
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .social-links a img {
+    width: 20px;
+    opacity: 0.8;
+    transition: transform 0.2s ease;
+  }
+  
+  .social-links a:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  
+  .footer-columns {
+    display: flex;
+    flex: 1;
+    gap: 3rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  
+  .footer-column h5 {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+  }
+  
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 0.3rem;
+  }
+  
+  .footer-column ul li a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .footer-column ul li a:hover {
+    color: var(--color-primary);
+  }

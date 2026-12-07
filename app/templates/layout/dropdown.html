@@ -1,0 +1,38 @@
+<!-- Panel de usuario -->
+ {% load static %}
+{% if user.is_authenticated %}
+  <div class="user-panel" id="user-dropdown-trigger">
+    <div class="user-info">
+      {% if user.company.logo %}
+        <img src="{{ user.company.logo.url }}" alt="Logo empresa" class="user-logo" />
+      {% else %}
+        <img src="{% static 'images/logo/Blume-logotipo-06.png' %}" alt="Sin logo" class="user-logo user-logo-placeholder" />
+      {% endif %}
+      <div class="user-data">
+        <span class="user-name">{{ user.name|default:user.username }}</span>
+        <span class="user-role">{{ user.get_role_display }}</span>
+      </div>
+      <i class="fas fa-chevron-down chevron-icon"></i>
+    </div>
+
+    <!-- Dropdown visible al hacer clic en el trigger -->
+    <div id="user-dropdown" class="dropdown-menu hidden">
+        <a href="{% url 'logout' %}" class="dropdown-item">
+        <i class="fas fa-sign-out-alt icon-left"></i> Cerrar sesión
+        </a>
+    </div>
+  </div>
+
+  
+
+{% else %}
+  <!-- Solo aparece si NO ha iniciado sesión -->
+  <div class="user-panel">
+    <div class="login-container">
+      <button id="open-login" class="login-button-enhanced">
+        <i class="fas fa-sign-in-alt mr-2"></i>
+        Iniciar sesión
+      </button>
+    </div>
+  </div>
+{% endif %}

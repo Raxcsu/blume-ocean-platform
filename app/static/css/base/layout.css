@@ -1,0 +1,420 @@
+/* ----- Layout General ----- */
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-light);
+  }
+  
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 2rem;
+  
+    /* CORREGIMOS ESTO */
+    max-width: none;      /* ← permite usar todo el ancho */
+    margin: 0;            /* ← elimina espacio lateral */
+  }
+  .main-content > main {
+    flex: 1;
+  }
+  
+  /* ----- Sidebar ----- */
+  .sidebar {
+    width: 240px;
+    background-color: var(--color-white);
+    border-right: 1px solid var(--color-border);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible;
+  }
+  
+  #sidebar-toggle {
+    position: absolute;
+    bottom: 1rem;   /* ajusta al espacio que quieras */
+    right: 1rem;
+  }
+
+  .sidebar-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .sidebar-logo .logo {
+    width: 120px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+  }
+  
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top:10px;
+  }
+  
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  
+  .nav-link img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  
+  .nav-link:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
+  
+  .nav-link:hover img {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+  }
+  
+  .sidebar-section {
+    font-size: 0.75rem;
+    margin: 2rem 0 0.5rem 1rem;
+    color: var(--color-text-muted);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+/* Sección con línea decorativa y texto centrado */
+.sidebar-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 1.5rem 0 1rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-family: var(--font-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  position: relative;
+  padding: 0 0.5rem;
+}
+
+/* Línea horizontal decorativa */
+.sidebar-section::before,
+.sidebar-section::after {
+  content: "";
+  display: inline-block;
+  height: 1px;
+  background-color: var(--color-border);
+  width: 30%;
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+/* Letra inicial oculta por defecto */
+.section-short {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* ← COLAPSADO: reduce ancho, padding y centra íconos */
+.sidebar.collapsed {
+  width: 64px;
+  padding: 2rem 0.5rem;
+}
+
+/* Transición suave del texto en sidebar */
+.link-text {
+  display: inline-block;
+  max-width: 200px;
+  opacity: 1;
+  visibility: visible;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: max-width 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar.collapsed .link-text {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  margin-left: 0 !important;
+}
+
+/* Centra iconos */
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 0.6rem 0;
+  gap: 0; /* ← elimina el espacio reservado del texto */
+  text-align: center;
+}
+
+/* Colapsado: mostrar solo la letra y la línea centrada */
+.sidebar.collapsed .section-full {
+  display: none;
+}
+.sidebar.collapsed .section-short {
+  display: inline-block;
+}
+.sidebar.collapsed .sidebar-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+.sidebar.collapsed .sidebar-section::before,
+.sidebar.collapsed .sidebar-section::after {
+  width: 20px;
+}
+
+.sidebar.collapsed .user-panel {
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.sidebar.collapsed .user-info {
+  justify-content: center;
+}
+
+.sidebar.collapsed .user-data {
+  display: none;
+}
+
+.sidebar.collapsed .user-logo {
+  margin: 0 auto;
+}
+
+
+
+.sidebar {
+  transition: width 0.3s ease, padding 0.3s ease;
+}
+
+.sidebar.collapsed .user-name,
+.sidebar.collapsed .user-role,
+.sidebar.collapsed .chevron-icon {
+  display: none;
+}
+
+.sidebar.collapsed .login-container{
+  display: none;
+}
+
+.user-panel {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-family: 'Gelion', sans-serif;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.user-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+}
+
+.user-logo-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+.user-data {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1c2b38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.chevron-icon {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.login-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Botón si no está autenticado */
+.login-button {
+  width: 100%;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  background-color: #1c2b38;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.login-button-enhanced {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: 'Gelion', sans-serif;
+  color: white;
+  background-color: #1c2b38;
+  border: none;
+  border-radius: 9999px; /* Full rounded */
+  box-shadow: 0 2px 6px rgba(66, 117, 255, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+.login-button-enhanced:hover {
+  background-color: #505b75;
+  box-shadow: 0 4px 12px rgba(66, 117, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.login-button-enhanced i {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+
+.login-button:hover {
+  background-color: #465f9e;
+}
+
+
+/* Contenedor del ícono + mensaje */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Ícono tipo "?" profesional */
+.info-tooltip {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #4275ff;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.info-tooltip:hover {
+  background-color: #e2e8f0;
+}
+
+/* Tooltip oculto por defecto */
+.custom-tooltip {
+  position: absolute;
+  top: 50%;
+  right: 120%; /* colocamos a la izquierda del icono */
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background-color: #ffffff;
+  color: #1c2b38;
+  font-size: 0.6875rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.375rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+/* Flechita apuntando a la derecha (hacia el icono) */
+.custom-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+/* Mostrar al hover o clic */
+.tooltip-container:hover .custom-tooltip,
+.tooltip-container.active .custom-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-logo-full {
+  display: block;
+}
+
+.sidebar-logo-small {
+  display: none;
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-logo-full {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-logo-small {
+  display: block;
+  margin-bottom: 1.5rem;
+}

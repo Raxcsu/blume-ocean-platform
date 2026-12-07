@@ -1,0 +1,325 @@
+/* ============================================================
+   SECCIÓN HEADER: Título y buscador de empresas
+   ============================================================ */
+   .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    padding: 0 0.5rem;
+  }
+  
+  .section-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'Gelion';
+    color: var(--color-text-dark);
+    /* Ajusta el espacio si lo ves necesario */
+    margin: 0;
+  }
+  
+  .empresa-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-input {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.45rem 2rem 0.45rem 1rem; /* deja espacio para el ícono */
+    font-size: 0.92rem;
+    color: var(--color-text-dark);
+    transition: border-color 0.3s ease;
+    outline: none;
+    min-width: 350px;
+  }
+  
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+  
+  .search-input:focus {
+    border-color: var(--color-primary);
+  }
+  
+  .search-icon {
+    position: absolute;
+    right: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    stroke: var(--color-text-muted);
+    pointer-events: none; /* el ícono no interfiere en el click dentro del input */
+    transition: stroke 0.3s ease;
+  }
+  
+  .search-input:focus + .search-icon {
+    stroke: var(--color-primary);
+  }
+
+  /* ============================================================
+   CARRUSEL WRAPPER
+   ============================================================ */
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0; /* Espacio superior e inferior */
+  gap: 0.5rem; /* Entre el track y los botones (opcional) */
+}
+
+/* Contenedor que hace scroll */
+.carousel-track-container {
+  width: 100%;
+  overflow-x: auto;    /* Permitimos scroll horizontal */
+  overflow-y: hidden;  /* Ocultamos scroll vertical */
+  scroll-behavior: smooth; /* Animación suave al hacer scroll */
+  /* Eliminamos las barras nativas si así lo deseas */
+  scrollbar-width: none;              /* Firefox */
+}
+.carousel-track-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* La cinta interna de tarjetas */
+.carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  padding: 0.5rem;
+  user-select: none;
+  cursor: grab; /* Indicador de que se puede arrastrar */
+}
+
+.carousel-track.dragging {
+  cursor: grabbing;
+}
+
+/* ============================================================
+   BOTONES DEL CARRUSEL
+   ============================================================ */
+.carousel-btn {
+  border: none;
+  background-color: var(--color-white);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.carousel-btn:hover {
+  background-color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+.carousel-btn:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+.carousel-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-text-dark);
+  transition: stroke 0.2s ease;
+}
+
+.carousel-btn:hover .carousel-icon {
+  stroke: #fff;
+}
+
+/* Estado deshabilitado en flechas si no hay más contenido */
+.carousel-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  transform: none;
+  background: #f5f5f5;
+}
+
+/* Posicionamiento de flechas a cada lado */
+.btn-prev {
+  margin-right: -2.2rem; /* Ajusta para que se superponga ligeramente al contenedor */
+}
+.btn-next {
+  margin-left: -2.2rem;
+}
+
+
+/* ============================================================
+   TARJETA DE EMPRESA
+   ============================================================ */
+   .empresa-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0.4rem;
+    min-width: 195px; /* Tamaño mínimo para una visual decente */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    cursor: pointer; /* Indicar que es clickeable */
+  }
+  
+  .empresa-card:hover {
+    box-shadow: 0 2px 8px rgba(66, 117, 255, 0.15);
+  }
+  
+  /* Si se desea marcar la tarjeta activa */
+  .empresa-card.active {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 2px 8px rgba(66,117,255,0.15);
+  }
+  
+  /* ============================================================
+     HEADER DE TARJETA (Avatar + Título + Subtítulo)
+     ============================================================ */
+  .empresa-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .empresa-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--color-text-dark);
+  }
+  
+  .empresa-header small {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+  
+  /* Avatar circular */
+  .empresa-header .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  
+  /* ============================================================
+   DETALLES DE EMPRESA
+   ============================================================ */
+.empresa-detalles {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  min-height: 300px; /* Ajusta según el contenido */
+  /* Si quieres que sea fija en la parte derecha, por ejemplo:
+     position: sticky;
+     top: 1rem;
+     height: fit-content;
+     (O layout con grid/flex para ubicarlo a la derecha) */
+}
+
+.empresa-detalles.active {
+  /* Podrías animarla con opacidad o desplazamiento */
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(10px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* Placeholder cuando no hay selección */
+.placeholder-text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* TITULO DETALLES */
+.empresa-info-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.avatar-lg {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empresa-info-titulo h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--color-text-dark);
+}
+
+.sector-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-10, rgba(66,117,255,0.1)); /* Por si no has definido --color-primary-10 */
+  padding: 0.25rem 0.6rem;
+  border-radius: 1rem;
+  display: inline-block;
+}
+
+/* Descripción */
+.empresa-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Puertos (o ubicaciones) */
+.puertos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.puerto-card {
+  background: var(--color-light);
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  width: calc(50% - 0.5rem);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.puerto-card:hover {
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.puerto-info strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+.puerto-info small {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

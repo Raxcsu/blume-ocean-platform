@@ -1,0 +1,45 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/satelite/satelite.css' %}">
+<!-- Mapbox GL JS v3.14.0 (soporta raster-particle) -->
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="satelite-container">
+  <!-- Panel Izquierdo: Mapa -->
+  <div class="left-satelite-panel">    
+    {% include 'satelite/sections/map_container.html' %}
+  </div>
+
+  <!-- Panel Derecho: Información y Filtros -->
+  <div class="right-satelite-panel">
+    {% include 'satelite/sections/sidebar_filter.html' %}
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+{% endblock %}
+
+{% block page_js %}
+<!-- Mapbox GL JS v3.14.0 (soporta raster-particle) -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.js"></script>
+
+<script>
+  // Global configuration
+  window.MAPBOX_TOKEN = "{{ mapbox_token }}";
+  window.BLUME_CONFIG = {
+    baseUrl: "{% url 'home' %}",
+    mediaUrl: "{{ MEDIA_URL }}",
+    staticUrl: "{{ STATIC_URL }}",
+    csrfToken: "{{ csrf_token }}"
+  };
+</script>
+
+<script type="module" src="{% static 'js/pages/satelite/satelite-main.js' %}"></script>
+<script src="{% static 'js/pages/satelite/mapFilters.js' %}"></script>
+<script src="{% static 'js/pages/satelite/mapMetadata.js' %}"></script>
+{% endblock %}

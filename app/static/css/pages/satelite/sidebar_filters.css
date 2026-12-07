@@ -1,0 +1,32 @@
+ 
+  /* Organización de filtros en dos columnas */
+.filters-2col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.filters-left{
+  gap: 3rem;
+}
+
+.filters-right{
+  gap: 1rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.filters-left,
+.filters-right {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsivo: columnas apiladas en pantallas pequeñas */
+@media (max-width: 768px) {
+  .filters-2col {
+    flex-direction: column;
+  }
+}
